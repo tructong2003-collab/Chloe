@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học 3 thứ tiếng</title>
+<meta name="claude:search" content="Ứng dụng học từ vựng tiếng Anh, tiếng Trung và tiếng Đức theo chủ đề, giải nghĩa bằng tiếng Việt. Có thẻ ghi nhớ, trắc nghiệm, luyện nghe, luyện gõ, mẫu câu, ngữ pháp cơ bản, tra từ và ôn tập các từ chưa nhớ. Giao diện thẻ màu theo từng ngôn ngữ, đọc phát âm bằng giọng máy. Giống một app học ngoại ngữ kiểu flashcard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121218);--soft:light-dark(#f3f3f7,#1d1d26);--ink:light-dark(#16161d,#f2f2f6);--mut:light-dark(#5b5d6b,#a9abb9);--line:light-dark(#e2e2ea,#2e2e3a);--ac:#1d4ed8;--acs:light-dark(#e6edff,#1a2547);--ok:#15803d;--bad:#c2261e;--der:#2563eb;--die:#db2777;--das:#16a34a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-l=zh]{--ac:#d62828;--acs:light-dark(#fde8e8,#45181a)}
+body[data-l=de]{--ac:#b8860b;--acs:light-dark(#fbf2d9,#3d3010)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--ac);color:#fff;transition:background .3s}
+header .in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.05;font-weight:800}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.langs{display:flex;gap:6px;background:rgba(0,0,0,.18);padding:5px;border-radius:14px}
+.langs button{border:0;background:none;color:#fff;font:600 15px inherit;font-family:inherit;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--ac)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.tabs .in{display:flex;gap:4px;width:100%}
+nav.tabs button{flex:none;border:0;background:none;color:var(--mut);font:600 15px "Be Vietnam Pro",sans-serif;padding:14px 12px;border-bottom:3px solid transparent;cursor:pointer}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ac)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.wod{background:var(--acs);border-radius:22px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:10px;min-height:240px}
+.wod small{color:var(--mut);font-size:14px}
+.big{font-size:clamp(38px,7vw,64px);font-weight:800;line-height:1.05;color:var(--ac);word-break:keep-all}
+.py{color:var(--mut);font-size:18px}
+.mean{font-size:20px;font-weight:600}
+.others{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.stat span{color:var(--mut);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:9px}
+h2{font-size:clamp(22px,3vw,28px);margin:0 0 14px;line-height:1.15}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tp{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.tp:hover{border-color:var(--ac)}
+.tp .g{width:44px;height:44px;border-radius:12px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-size:22px;font-weight:700}
+.tp b{font-size:16px}.tp span{color:var(--mut);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn[aria-pressed=true]{background:var(--acs);border-color:var(--ac);color:var(--ink)}
+.spk{border:0;background:var(--acs);color:var(--ac);width:44px;height:44px;border-radius:50%;cursor:pointer;display:inline-grid;place-items:center;flex:none}
+.spk svg{width:20px;height:20px;fill:currentColor}
+.card{border-radius:24px;background:var(--acs);padding:clamp(24px,4vw,44px);min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;cursor:pointer;user-select:none;max-width:720px;margin:0 auto}
+.card .hint{color:var(--mut);font-size:14px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:14px;font-size:17px;font-weight:600;cursor:pointer;min-height:56px}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+input[type=text],input[type=search]{font:16px "Be Vietnam Pro",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;min-height:48px}
+input:focus{border-color:var(--ac);outline:0}
+.fb{font-weight:600;min-height:1.6em}.fb.r{color:var(--ok)}.fb.w{color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td .s{color:var(--mut);font-size:13px;display:block}
+.der{color:var(--der);font-weight:700}.die{color:var(--die);font-weight:700}.das{color:var(--das);font-weight:700}
+.ph{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.ph .t{font-size:19px;font-weight:600}.ph .v{color:var(--mut)}
+.gr{border:1px solid var(--line);border-radius:18px;padding:18px}
+.gr h3{margin:0 0 8px;font-size:18px}
+.gr p{margin:0 0 8px}
+.gr ul{margin:0;padding-left:20px}.gr li{margin:4px 0}
+.ex{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mut);font-size:13px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--mut);padding:40px 16px}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-l="en">
+<header class="band"><div class="in">
+  <div><h1>Học 3 thứ tiếng</h1><p>Tiếng Anh · Tiếng Trung · Tiếng Đức, giải nghĩa bằng tiếng Việt</p></div>
+  <div class="langs" role="group" aria-label="Chọn ngôn ngữ">
+    <button id="l-en" data-lang="en" aria-pressed="true">English</button>
+    <button id="l-zh" data-lang="zh" aria-pressed="false" class="zh">中文</button>
+    <button id="l-de" data-lang="de" aria-pressed="false">Deutsch</button>
+  </div>
+</div></header>
+<nav class="tabs" aria-label="Mục"><div class="in" role="tablist">
+  <button id="t-home" data-tab="home" role="tab" aria-selected="true">Chủ đề</button>
+  <button id="t-review" data-tab="review" role="tab" aria-selected="false">Ôn tập</button>
+  <button id="t-grammar" data-tab="grammar" role="tab" aria-selected="false">Ngữ pháp</button>
+  <button id="t-search" data-tab="search" role="tab" aria-selected="false">Tra từ</button>
+</div></nav>
+<main id="app" class="band"><div class="in"><p>Đang tải…</p></div></main>
+<footer class="band"><div class="in">Tiến độ lưu trên trình duyệt này. Phát âm dùng giọng đọc có sẵn của thiết bị; nếu không nghe được tiếng Trung hoặc tiếng Đức, hãy cài thêm giọng đọc cho ngôn ngữ đó trong cài đặt máy.</div></footer>
+
+<script>
+{
+/* ===== DỮ LIỆU: vi | en | zh | pinyin | de ===== */
+const TOPICS=[
+{id:'greet',n:'Chào hỏi & giao tiếp',g:'你',w:`Xin chào|hello|你好|nǐ hǎo|Hallo
+Tạm biệt|goodbye|再见|zàijiàn|Auf Wiedersehen
+Cảm ơn|thank you|谢谢|xièxie|Danke
+Không có gì|you're welcome|不客气|bú kèqi|Bitte schön
+Xin lỗi|sorry|对不起|duìbuqǐ|Entschuldigung
+Vâng / Đúng|yes / right|对|duì|ja
+Không|no|不|bù|nein
+Làm ơn|please|请|qǐng|bitte
+Chào buổi sáng|good morning|早上好|zǎoshang hǎo|Guten Morgen
+Chào buổi tối|good evening|晚上好|wǎnshang hǎo|Guten Abend
+Chúc ngủ ngon|good night|晚安|wǎn'ān|Gute Nacht
+Bạn khỏe không?|How are you?|你好吗？|nǐ hǎo ma?|Wie geht's?
+Tôi khỏe|I'm fine|我很好|wǒ hěn hǎo|Mir geht's gut
+Rất vui được gặp bạn|nice to meet you|很高兴认识你|hěn gāoxìng rènshi nǐ|Freut mich
+Hẹn gặp lại|see you later|回头见|huítóu jiàn|Bis später
+Tên|name|名字|míngzi|der Name
+Bạn bè|friend|朋友|péngyou|der Freund`,p:`Bạn tên là gì?|What's your name?|你叫什么名字？|nǐ jiào shénme míngzi?|Wie heißt du?
+Tôi tên là Chloe.|My name is Chloe.|我叫Chloe。|wǒ jiào Chloe.|Ich heiße Chloe.
+Bạn đến từ đâu?|Where are you from?|你是哪国人？|nǐ shì nǎ guó rén?|Woher kommst du?
+Tôi đến từ Việt Nam.|I'm from Vietnam.|我是越南人。|wǒ shì Yuènán rén.|Ich komme aus Vietnam.
+Bạn nói lại được không?|Could you say that again?|你能再说一遍吗？|nǐ néng zài shuō yí biàn ma?|Kannst du das bitte wiederholen?
+Tôi không hiểu.|I don't understand.|我不明白。|wǒ bù míngbai.|Ich verstehe das nicht.`},
+{id:'pron',n:'Đại từ & từ để hỏi',g:'?',w:`Tôi|I|我|wǒ|ich
+Bạn (thân mật)|you|你|nǐ|du
+Ngài / Quý vị|you (polite)|您|nín|Sie
+Anh ấy|he|他|tā|er
+Cô ấy|she|她|tā|sie
+Chúng tôi|we|我们|wǒmen|wir
+Họ|they|他们|tāmen|sie
+Của tôi|my|我的|wǒ de|mein
+Cái này|this|这个|zhège|dies
+Cái kia|that|那个|nàge|das da
+Ở đây|here|这里|zhèlǐ|hier
+Ở đó|there|那里|nàlǐ|dort
+Cái gì|what|什么|shénme|was
+Ai|who|谁|shéi|wer
+Ở đâu|where|哪里|nǎlǐ|wo
+Khi nào|when|什么时候|shénme shíhou|wann
+Tại sao|why|为什么|wèishénme|warum
+Như thế nào|how|怎么|zěnme|wie
+Bao nhiêu|how many / how much|多少|duōshao|wie viel
+Cái nào|which|哪个|nǎge|welcher`,p:`Đây là cái gì?|What is this?|这是什么？|zhè shì shénme?|Was ist das?
+Anh ấy là ai?|Who is he?|他是谁？|tā shì shéi?|Wer ist er?
+Bạn sống ở đâu?|Where do you live?|你住在哪里？|nǐ zhù zài nǎlǐ?|Wo wohnst du?
+Tại sao bạn học tiếng Đức?|Why are you learning German?|你为什么学德语？|nǐ wèishénme xué Déyǔ?|Warum lernst du Deutsch?
+Cái này dùng thế nào?|How do you use this?|这个怎么用？|zhège zěnme yòng?|Wie benutzt man das?`},
+{id:'num',n:'Số đếm',g:'三',w:`Số không|zero|零|líng|null
+Một|one|一|yī|eins
+Hai|two|二|èr|zwei
+Ba|three|三|sān|drei
+Bốn|four|四|sì|vier
+Năm (số 5)|five|五|wǔ|fünf
+Sáu|six|六|liù|sechs
+Bảy|seven|七|qī|sieben
+Tám|eight|八|bā|acht
+Chín|nine|九|jiǔ|neun
+Mười|ten|十|shí|zehn
+Hai mươi|twenty|二十|èrshí|zwanzig
+Một trăm|one hundred|一百|yìbǎi|hundert
+Một nghìn|one thousand|一千|yìqiān|tausend
+Mười nghìn|ten thousand|一万|yíwàn|zehntausend
+Một triệu|one million|一百万|yìbǎi wàn|eine Million
+Thứ nhất|first|第一|dì yī|erste
+Một nửa|half|一半|yíbàn|die Hälfte`,p:`Bạn bao nhiêu tuổi?|How old are you?|你多大了？|nǐ duō dà le?|Wie alt bist du?
+Tôi 23 tuổi.|I'm 23 years old.|我二十三岁。|wǒ èrshísān suì.|Ich bin dreiundzwanzig Jahre alt.
+Số điện thoại của bạn là gì?|What's your phone number?|你的电话号码是多少？|nǐ de diànhuà hàomǎ shì duōshao?|Wie ist deine Telefonnummer?
+Tôi cần ba cái.|I need three of them.|我需要三个。|wǒ xūyào sān ge.|Ich brauche drei Stück.`},
+{id:'time',n:'Thời gian & ngày tháng',g:'日',w:`Hôm nay|today|今天|jīntiān|heute
+Hôm qua|yesterday|昨天|zuótiān|gestern
+Ngày mai|tomorrow|明天|míngtiān|morgen
+Bây giờ|now|现在|xiànzài|jetzt
+Giờ (tiếng)|hour|小时|xiǎoshí|die Stunde
+Phút|minute|分钟|fēnzhōng|die Minute
+Ngày|day|天|tiān|der Tag
+Tuần|week|星期|xīngqī|die Woche
+Tháng|month|月|yuè|der Monat
+Năm (thời gian)|year|年|nián|das Jahr
+Thứ Hai|Monday|星期一|xīngqīyī|der Montag
+Thứ Sáu|Friday|星期五|xīngqīwǔ|der Freitag
+Chủ nhật|Sunday|星期天|xīngqītiān|der Sonntag
+Buổi sáng|morning|早上|zǎoshang|der Morgen
+Buổi chiều|afternoon|下午|xiàwǔ|der Nachmittag
+Buổi tối|evening|晚上|wǎnshang|der Abend
+Cuối tuần|weekend|周末|zhōumò|das Wochenende
+Sớm|early|早|zǎo|früh
+Muộn|late|晚|wǎn|spät
+Mấy giờ rồi?|What time is it?|几点了？|jǐ diǎn le?|Wie spät ist es?`,p:`Bây giờ là 3 giờ.|It's three o'clock.|现在三点。|xiànzài sān diǎn.|Es ist drei Uhr.
+Hôm nay là thứ mấy?|What day is it today?|今天星期几？|jīntiān xīngqī jǐ?|Welcher Tag ist heute?
+Hẹn gặp bạn vào thứ Hai.|See you on Monday.|星期一见。|xīngqīyī jiàn.|Bis Montag.
+Tôi bận cả tuần.|I'm busy all week.|我这周都很忙。|wǒ zhè zhōu dōu hěn máng.|Ich bin die ganze Woche beschäftigt.`},
+{id:'fam',n:'Gia đình',g:'家',w:`Gia đình|family|家庭|jiātíng|die Familie
+Bố|father|爸爸|bàba|der Vater
+Mẹ|mother|妈妈|māma|die Mutter
+Bố mẹ|parents|父母|fùmǔ|die Eltern
+Anh trai|older brother|哥哥|gēge|der ältere Bruder
+Chị gái|older sister|姐姐|jiějie|die ältere Schwester
+Em trai|younger brother|弟弟|dìdi|der jüngere Bruder
+Em gái|younger sister|妹妹|mèimei|die jüngere Schwester
+Con trai|son|儿子|érzi|der Sohn
+Con gái|daughter|女儿|nǚ'ér|die Tochter
+Ông|grandfather|爷爷|yéye|der Großvater
+Bà|grandmother|奶奶|nǎinai|die Großmutter
+Chồng|husband|丈夫|zhàngfu|der Ehemann
+Vợ|wife|妻子|qīzi|die Ehefrau
+Con cái|children|孩子|háizi|die Kinder
+Họ hàng|relatives|亲戚|qīnqi|die Verwandten
+Em bé|baby|婴儿|yīng'ér|das Baby`,p:`Nhà bạn có mấy người?|How many people are in your family?|你家有几口人？|nǐ jiā yǒu jǐ kǒu rén?|Wie groß ist deine Familie?
+Nhà tôi có bốn người.|There are four people in my family.|我家有四口人。|wǒ jiā yǒu sì kǒu rén.|Wir sind vier Personen in meiner Familie.
+Tôi có một em gái.|I have a younger sister.|我有一个妹妹。|wǒ yǒu yí ge mèimei.|Ich habe eine jüngere Schwester.
+Bố mẹ tôi sống ở Hà Nội.|My parents live in Hanoi.|我父母住在河内。|wǒ fùmǔ zhù zài Hénèi.|Meine Eltern wohnen in Hanoi.`},
+{id:'body',n:'Cơ thể & sức khỏe',g:'心',w:`Đầu|head|头|tóu|der Kopf
+Mắt|eye|眼睛|yǎnjing|das Auge
+Tai|ear|耳朵|ěrduo|das Ohr
+Mũi|nose|鼻子|bízi|die Nase
+Miệng|mouth|嘴|zuǐ|der Mund
+Răng|tooth|牙齿|yáchǐ|der Zahn
+Tay|hand|手|shǒu|die Hand
+Chân|foot|脚|jiǎo|der Fuß
+Bụng|belly|肚子|dùzi|der Bauch
+Tim|heart|心脏|xīnzàng|das Herz
+Bác sĩ|doctor|医生|yīshēng|der Arzt
+Bệnh viện|hospital|医院|yīyuàn|das Krankenhaus
+Thuốc|medicine|药|yào|das Medikament
+Bị ốm|sick|生病|shēngbìng|krank
+Đau đầu|headache|头疼|tóuténg|die Kopfschmerzen
+Sốt|fever|发烧|fāshāo|das Fieber
+Cảm cúm|a cold|感冒|gǎnmào|die Erkältung
+Khỏe mạnh|healthy|健康|jiànkāng|gesund`,p:`Tôi bị đau đầu.|I have a headache.|我头疼。|wǒ tóuténg.|Ich habe Kopfschmerzen.
+Tôi cần gặp bác sĩ.|I need to see a doctor.|我需要看医生。|wǒ xūyào kàn yīshēng.|Ich muss zum Arzt.
+Bạn đau ở đâu?|Where does it hurt?|你哪里不舒服？|nǐ nǎlǐ bù shūfu?|Wo tut es weh?
+Mỗi ngày uống thuốc hai lần.|Take the medicine twice a day.|每天吃两次药。|měitiān chī liǎng cì yào.|Nehmen Sie das Medikament zweimal täglich.`},
+{id:'food',n:'Đồ ăn & đồ uống',g:'吃',w:`Cơm|rice|米饭|mǐfàn|der Reis
+Bánh mì|bread|面包|miànbāo|das Brot
+Mì|noodles|面条|miàntiáo|die Nudeln
+Thịt|meat|肉|ròu|das Fleisch
+Thịt gà|chicken (meat)|鸡肉|jīròu|das Hähnchen
+Cá|fish|鱼|yú|der Fisch
+Trứng|egg|鸡蛋|jīdàn|das Ei
+Rau|vegetables|蔬菜|shūcài|das Gemüse
+Hoa quả|fruit|水果|shuǐguǒ|das Obst
+Táo|apple|苹果|píngguǒ|der Apfel
+Nước|water|水|shuǐ|das Wasser
+Trà|tea|茶|chá|der Tee
+Cà phê|coffee|咖啡|kāfēi|der Kaffee
+Sữa|milk|牛奶|niúnǎi|die Milch
+Bia|beer|啤酒|píjiǔ|das Bier
+Đường|sugar|糖|táng|der Zucker
+Muối|salt|盐|yán|das Salz
+Ăn|to eat|吃|chī|essen
+Uống|to drink|喝|hē|trinken
+Ngon|delicious|好吃|hǎochī|lecker
+Đói|hungry|饿|è|hungrig
+Nhà hàng|restaurant|餐厅|cāntīng|das Restaurant
+Thực đơn|menu|菜单|càidān|die Speisekarte
+Tính tiền (nhà hàng)|the bill|买单|mǎidān|die Rechnung`,p:`Cho tôi xem thực đơn.|Can I see the menu, please?|请给我看一下菜单。|qǐng gěi wǒ kàn yíxià càidān.|Die Speisekarte, bitte.
+Tôi muốn gọi một ly cà phê.|I'd like a coffee.|我要一杯咖啡。|wǒ yào yì bēi kāfēi.|Ich hätte gern einen Kaffee.
+Tính tiền giúp tôi.|The bill, please.|服务员，买单。|fúwùyuán, mǎidān.|Die Rechnung, bitte.
+Món này rất ngon.|This is delicious.|这个很好吃。|zhège hěn hǎochī.|Das ist sehr lecker.
+Tôi không ăn cay.|I don't eat spicy food.|我不吃辣。|wǒ bù chī là.|Ich esse nicht scharf.`},
+{id:'home',n:'Nhà cửa',g:'门',w:`Nhà|house / home|家|jiā|das Haus
+Căn hộ|apartment|公寓|gōngyù|die Wohnung
+Phòng|room|房间|fángjiān|das Zimmer
+Phòng ngủ|bedroom|卧室|wòshì|das Schlafzimmer
+Nhà bếp|kitchen|厨房|chúfáng|die Küche
+Phòng tắm|bathroom|浴室|yùshì|das Badezimmer
+Nhà vệ sinh|toilet|厕所|cèsuǒ|die Toilette
+Cửa|door|门|mén|die Tür
+Cửa sổ|window|窗户|chuānghu|das Fenster
+Giường|bed|床|chuáng|das Bett
+Bàn|table|桌子|zhuōzi|der Tisch
+Ghế|chair|椅子|yǐzi|der Stuhl
+Ghế sofa|sofa|沙发|shāfā|das Sofa
+Tủ lạnh|fridge|冰箱|bīngxiāng|der Kühlschrank
+Đèn|lamp|灯|dēng|die Lampe
+Chìa khóa|key|钥匙|yàoshi|der Schlüssel`,p:`Nhà vệ sinh ở đâu?|Where is the toilet?|厕所在哪里？|cèsuǒ zài nǎlǐ?|Wo ist die Toilette?
+Tôi sống ở một căn hộ nhỏ.|I live in a small apartment.|我住在一个小公寓。|wǒ zhù zài yí ge xiǎo gōngyù.|Ich wohne in einer kleinen Wohnung.
+Làm ơn đóng cửa sổ.|Please close the window.|请关窗户。|qǐng guān chuānghu.|Bitte mach das Fenster zu.
+Tôi quên chìa khóa rồi.|I forgot my keys.|我忘带钥匙了。|wǒ wàng dài yàoshi le.|Ich habe meinen Schlüssel vergessen.`},
+{id:'shop',n:'Quần áo & mua sắm',g:'买',w:`Quần áo|clothes|衣服|yīfu|die Kleidung
+Áo sơ mi|shirt|衬衫|chènshān|das Hemd
+Quần|trousers|裤子|kùzi|die Hose
+Váy|skirt|裙子|qúnzi|der Rock
+Giày|shoes|鞋|xié|die Schuhe
+Mũ|hat|帽子|màozi|der Hut
+Áo khoác|jacket|外套|wàitào|die Jacke
+Túi xách|bag|包|bāo|die Tasche
+Mua|to buy|买|mǎi|kaufen
+Bán|to sell|卖|mài|verkaufen
+Giá|price|价格|jiàgé|der Preis
+Đắt|expensive|贵|guì|teuer
+Rẻ|cheap|便宜|piányi|billig
+Cỡ (size)|size|尺码|chǐmǎ|die Größe
+Siêu thị|supermarket|超市|chāoshì|der Supermarkt
+Giảm giá|discount|打折|dǎzhé|der Rabatt
+Mặc thử|to try on|试穿|shìchuān|anprobieren
+Bao nhiêu tiền?|How much is it?|多少钱？|duōshao qián?|Wie viel kostet das?`,p:`Cái này bao nhiêu tiền?|How much is this?|这个多少钱？|zhège duōshao qián?|Wie viel kostet das?
+Rẻ hơn một chút được không?|Can you make it cheaper?|能便宜一点吗？|néng piányi yìdiǎn ma?|Geht es etwas billiger?
+Tôi có thể mặc thử không?|Can I try it on?|我可以试穿吗？|wǒ kěyǐ shìchuān ma?|Kann ich das anprobieren?
+Có cỡ lớn hơn không?|Do you have a bigger size?|有大一点的吗？|yǒu dà yìdiǎn de ma?|Haben Sie das eine Nummer größer?
+Tôi trả bằng thẻ.|I'll pay by card.|我刷卡。|wǒ shuā kǎ.|Ich zahle mit Karte.`},
+{id:'color',n:'Màu sắc & hình dạng',g:'色',w:`Màu sắc|colour|颜色|yánsè|die Farbe
+Đỏ|red|红色|hóngsè|rot
+Xanh dương|blue|蓝色|lánsè|blau
+Xanh lá|green|绿色|lǜsè|grün
+Vàng|yellow|黄色|huángsè|gelb
+Đen|black|黑色|hēisè|schwarz
+Trắng|white|白色|báisè|weiß
+Hồng|pink|粉色|fěnsè|rosa
+Cam|orange|橙色|chéngsè|orange
+Tím|purple|紫色|zǐsè|lila
+Xám|grey|灰色|huīsè|grau
+Nâu|brown|棕色|zōngsè|braun
+Hình tròn|circle|圆形|yuánxíng|der Kreis
+Hình vuông|square|正方形|zhèngfāngxíng|das Quadrat
+Hình tam giác|triangle|三角形|sānjiǎoxíng|das Dreieck
+To|big|大|dà|groß
+Nhỏ|small|小|xiǎo|klein`,p:`Bạn thích màu gì?|What colour do you like?|你喜欢什么颜色？|nǐ xǐhuan shénme yánsè?|Welche Farbe magst du?
+Tôi thích màu xanh dương.|I like blue.|我喜欢蓝色。|wǒ xǐhuan lánsè.|Ich mag Blau.
+Có màu khác không?|Do you have other colours?|有别的颜色吗？|yǒu bié de yánsè ma?|Gibt es das in anderen Farben?`},
+{id:'weather',n:'Thời tiết & mùa',g:'雨',w:`Thời tiết|weather|天气|tiānqì|das Wetter
+Mặt trời|sun|太阳|tàiyáng|die Sonne
+Mưa|rain|雨|yǔ|der Regen
+Tuyết|snow|雪|xuě|der Schnee
+Gió|wind|风|fēng|der Wind
+Mây|cloud|云|yún|die Wolke
+Bão|storm|暴风雨|bàofēngyǔ|der Sturm
+Nóng|hot|热|rè|heiß
+Lạnh|cold|冷|lěng|kalt
+Ấm|warm|暖和|nuǎnhuo|warm
+Nhiệt độ|temperature|温度|wēndù|die Temperatur
+Mùa xuân|spring|春天|chūntiān|der Frühling
+Mùa hè|summer|夏天|xiàtiān|der Sommer
+Mùa thu|autumn|秋天|qiūtiān|der Herbst
+Mùa đông|winter|冬天|dōngtiān|der Winter
+Ô (dù)|umbrella|雨伞|yǔsǎn|der Regenschirm`,p:`Hôm nay thời tiết thế nào?|What's the weather like today?|今天天气怎么样？|jīntiān tiānqì zěnmeyàng?|Wie ist das Wetter heute?
+Trời đang mưa.|It's raining.|下雨了。|xià yǔ le.|Es regnet.
+Hôm nay nóng quá.|It's so hot today.|今天太热了。|jīntiān tài rè le.|Heute ist es sehr heiß.
+Mai có thể có tuyết.|It might snow tomorrow.|明天可能下雪。|míngtiān kěnéng xià xuě.|Morgen schneit es vielleicht.`},
+{id:'animal',n:'Động vật',g:'猫',w:`Con chó|dog|狗|gǒu|der Hund
+Con mèo|cat|猫|māo|die Katze
+Con chim|bird|鸟|niǎo|der Vogel
+Con ngựa|horse|马|mǎ|das Pferd
+Con bò|cow|牛|niú|die Kuh
+Con lợn|pig|猪|zhū|das Schwein
+Con gà|chicken (animal)|鸡|jī|das Huhn
+Con vịt|duck|鸭子|yāzi|die Ente
+Con cừu|sheep|羊|yáng|das Schaf
+Con hổ|tiger|老虎|lǎohǔ|der Tiger
+Con voi|elephant|大象|dàxiàng|der Elefant
+Con khỉ|monkey|猴子|hóuzi|der Affe
+Con thỏ|rabbit|兔子|tùzi|das Kaninchen
+Con gấu|bear|熊|xióng|der Bär
+Con gấu trúc|panda|熊猫|xióngmāo|der Panda
+Con rắn|snake|蛇|shé|die Schlange
+Con chuột|mouse|老鼠|lǎoshǔ|die Maus`,p:`Bạn có nuôi thú cưng không?|Do you have a pet?|你养宠物吗？|nǐ yǎng chǒngwù ma?|Hast du ein Haustier?
+Tôi nuôi một con mèo.|I have a cat.|我养了一只猫。|wǒ yǎng le yì zhī māo.|Ich habe eine Katze.
+Gấu trúc rất dễ thương.|Pandas are very cute.|熊猫很可爱。|xióngmāo hěn kě'ài.|Pandas sind sehr süß.`},
+{id:'nature',n:'Thiên nhiên',g:'山',w:`Núi|mountain|山|shān|der Berg
+Sông|river|河|hé|der Fluss
+Biển|sea|海|hǎi|das Meer
+Hồ|lake|湖|hú|der See
+Bãi biển|beach|海滩|hǎitān|der Strand
+Đảo|island|岛|dǎo|die Insel
+Rừng|forest|森林|sēnlín|der Wald
+Cây|tree|树|shù|der Baum
+Lá cây|leaf|叶子|yèzi|das Blatt
+Hoa|flower|花|huā|die Blume
+Cỏ|grass|草|cǎo|das Gras
+Đá|stone|石头|shítou|der Stein
+Bầu trời|sky|天空|tiānkōng|der Himmel
+Mặt trăng|moon|月亮|yuèliang|der Mond
+Ngôi sao|star|星星|xīngxing|der Stern
+Đất|earth / soil|土地|tǔdì|die Erde`,p:`Phong cảnh ở đây rất đẹp.|The scenery here is beautiful.|这里的风景很美。|zhèlǐ de fēngjǐng hěn měi.|Die Landschaft hier ist wunderschön.
+Cuối tuần chúng ta đi biển nhé.|Let's go to the beach this weekend.|周末我们去海边吧。|zhōumò wǒmen qù hǎibiān ba.|Lass uns am Wochenende ans Meer fahren.
+Hôm nay trời rất trong.|The sky is very clear today.|今天天空很晴朗。|jīntiān tiānkōng hěn qínglǎng.|Heute ist der Himmel ganz klar.`},
+{id:'travel',n:'Du lịch & giao thông',g:'行',w:`Du lịch|travel / trip|旅行|lǚxíng|die Reise
+Máy bay|airplane|飞机|fēijī|das Flugzeug
+Sân bay|airport|机场|jīchǎng|der Flughafen
+Tàu hỏa|train|火车|huǒchē|der Zug
+Ga tàu|train station|火车站|huǒchēzhàn|der Bahnhof
+Xe buýt|bus|公交车|gōngjiāochē|der Bus
+Taxi|taxi|出租车|chūzūchē|das Taxi
+Ô tô|car|汽车|qìchē|das Auto
+Xe đạp|bicycle|自行车|zìxíngchē|das Fahrrad
+Vé|ticket|票|piào|die Fahrkarte
+Hộ chiếu|passport|护照|hùzhào|der Reisepass
+Thị thực (visa)|visa|签证|qiānzhèng|das Visum
+Khách sạn|hotel|酒店|jiǔdiàn|das Hotel
+Hành lý|luggage|行李|xíngli|das Gepäck
+Bản đồ|map|地图|dìtú|die Landkarte
+Đặt chỗ|reservation|预订|yùdìng|die Reservierung
+Rẽ trái|turn left|左转|zuǒ zhuǎn|links abbiegen
+Rẽ phải|turn right|右转|yòu zhuǎn|rechts abbiegen
+Đi thẳng|go straight|直走|zhí zǒu|geradeaus gehen`,p:`Ga tàu ở đâu?|Where is the train station?|火车站在哪里？|huǒchēzhàn zài nǎlǐ?|Wo ist der Bahnhof?
+Tôi muốn mua một vé đi Bắc Kinh.|I'd like a ticket to Beijing.|我想买一张去北京的票。|wǒ xiǎng mǎi yì zhāng qù Běijīng de piào.|Ich möchte eine Fahrkarte nach Peking.
+Tôi đã đặt phòng.|I have a reservation.|我预订了房间。|wǒ yùdìng le fángjiān.|Ich habe ein Zimmer reserviert.
+Chuyến bay cất cánh lúc mấy giờ?|What time does the flight leave?|航班几点起飞？|hángbān jǐ diǎn qǐfēi?|Wann fliegt der Flug ab?
+Đi mất bao lâu?|How long does it take?|要多长时间？|yào duō cháng shíjiān?|Wie lange dauert es?`},
+{id:'city',n:'Thành phố & địa điểm',g:'城',w:`Thành phố|city|城市|chéngshì|die Stadt
+Đường phố|street|街道|jiēdào|die Straße
+Ngã tư|intersection|十字路口|shízì lùkǒu|die Kreuzung
+Cầu|bridge|桥|qiáo|die Brücke
+Ngân hàng|bank|银行|yínháng|die Bank
+Bưu điện|post office|邮局|yóujú|die Post
+Trường học|school|学校|xuéxiào|die Schule
+Công viên|park|公园|gōngyuán|der Park
+Chợ|market|市场|shìchǎng|der Markt
+Hiệu thuốc|pharmacy|药店|yàodiàn|die Apotheke
+Thư viện|library|图书馆|túshūguǎn|die Bibliothek
+Bảo tàng|museum|博物馆|bówùguǎn|das Museum
+Rạp chiếu phim|cinema|电影院|diànyǐngyuàn|das Kino
+Quán cà phê|café|咖啡馆|kāfēiguǎn|das Café
+Cảnh sát|police|警察|jǐngchá|die Polizei
+Nhà thờ|church|教堂|jiàotáng|die Kirche`,p:`Gần đây có ngân hàng không?|Is there a bank nearby?|附近有银行吗？|fùjìn yǒu yínháng ma?|Gibt es hier in der Nähe eine Bank?
+Đi bộ mất khoảng mười phút.|It's about ten minutes on foot.|走路大概十分钟。|zǒulù dàgài shí fēnzhōng.|Zu Fuß sind es etwa zehn Minuten.
+Tôi bị lạc đường.|I'm lost.|我迷路了。|wǒ mílù le.|Ich habe mich verlaufen.
+Làm ơn chỉ đường cho tôi.|Could you show me the way?|请给我指一下路。|qǐng gěi wǒ zhǐ yíxià lù.|Können Sie mir den Weg zeigen?`},
+{id:'work',n:'Công việc & văn phòng',g:'工',w:`Công việc|work / job|工作|gōngzuò|die Arbeit
+Công ty|company|公司|gōngsī|die Firma
+Văn phòng|office|办公室|bàngōngshì|das Büro
+Đồng nghiệp|colleague|同事|tóngshì|der Kollege
+Sếp|boss|老板|lǎobǎn|der Chef
+Khách hàng|customer|客户|kèhù|der Kunde
+Cuộc họp|meeting|会议|huìyì|die Besprechung
+Email|email|邮件|yóujiàn|die E-Mail
+Hợp đồng|contract|合同|hétong|der Vertrag
+Lương|salary|工资|gōngzī|das Gehalt
+Hạn chót|deadline|截止日期|jiézhǐ rìqī|die Frist
+Báo cáo|report|报告|bàogào|der Bericht
+Kế hoạch|plan|计划|jìhuà|der Plan
+Dự án|project|项目|xiàngmù|das Projekt
+Tài liệu|document|文件|wénjiàn|das Dokument
+Máy tính|computer|电脑|diànnǎo|der Computer
+Phỏng vấn|job interview|面试|miànshì|das Vorstellungsgespräch
+Nghỉ phép|vacation / leave|休假|xiūjià|der Urlaub`,p:`Tôi làm việc ở một công ty.|I work at a company.|我在一家公司工作。|wǒ zài yì jiā gōngsī gōngzuò.|Ich arbeite bei einer Firma.
+Cuộc họp bắt đầu lúc 9 giờ.|The meeting starts at nine.|会议九点开始。|huìyì jiǔ diǎn kāishǐ.|Die Besprechung beginnt um neun Uhr.
+Tôi sẽ gửi email cho bạn.|I'll send you an email.|我会给你发邮件。|wǒ huì gěi nǐ fā yóujiàn.|Ich schicke dir eine E-Mail.
+Bạn có thể giúp tôi không?|Could you help me?|你能帮我一下吗？|nǐ néng bāng wǒ yíxià ma?|Kannst du mir helfen?
+Hạn chót là thứ Sáu.|The deadline is Friday.|截止日期是星期五。|jiézhǐ rìqī shì xīngqīwǔ.|Die Frist ist Freitag.`},
+{id:'proc',n:'Mua hàng & nhà cung cấp',g:'购',w:`Mua hàng (thu mua)|procurement|采购|cǎigòu|die Beschaffung
+Nhà cung cấp|supplier|供应商|gōngyìngshāng|der Lieferant
+Đơn đặt hàng (PO)|purchase order|采购订单|cǎigòu dìngdān|die Bestellung
+Báo giá|quotation|报价|bàojià|das Angebot
+Đơn giá|unit price|单价|dānjià|der Stückpreis
+Số lượng|quantity|数量|shùliàng|die Menge
+Giao hàng|delivery|交货|jiāohuò|die Lieferung
+Thời gian giao hàng|lead time|交货期|jiāohuòqī|die Lieferzeit
+Bị chậm|delayed|延迟|yánchí|verspätet
+Đã hủy|cancelled|取消|qǔxiāo|storniert
+Tồn kho|stock / inventory|库存|kùcún|der Lagerbestand
+Hết hàng|out of stock|缺货|quēhuò|nicht vorrätig
+Ngừng sản xuất|discontinued|停产|tíngchǎn|eingestellt
+Hàng thay thế|substitute item|替代品|tìdàipǐn|der Ersatzartikel
+Hóa đơn|invoice|发票|fāpiào|die Rechnung
+Thanh toán|payment|付款|fùkuǎn|die Zahlung
+Nhập khẩu|import|进口|jìnkǒu|der Import
+Hải quan|customs|海关|hǎiguān|der Zoll
+Giấy phép|licence|许可证|xǔkězhèng|die Genehmigung
+Theo dõi đơn|to follow up|跟进|gēnjìn|nachfassen
+Giao hàng từng đợt|call-off delivery|分批交货|fēnpī jiāohuò|der Abruf
+So sánh giá|price comparison|比价|bǐjià|der Preisvergleich`,p:`Vui lòng gửi báo giá cho chúng tôi.|Please send us a quotation.|请给我们报价。|qǐng gěi wǒmen bàojià.|Bitte senden Sie uns ein Angebot.
+Khi nào hàng được giao?|When will the goods be delivered?|货什么时候能到？|huò shénme shíhou néng dào?|Wann wird die Ware geliefert?
+Vui lòng xác nhận ngày giao hàng.|Please confirm the delivery date.|请确认交货日期。|qǐng quèrèn jiāohuò rìqī.|Bitte bestätigen Sie den Liefertermin.
+Đơn hàng này bị chậm.|This order is delayed.|这个订单延迟了。|zhège dìngdān yánchí le.|Diese Bestellung ist verspätet.
+Thời gian giao hàng là bao lâu?|What is the lead time?|交货期是多久？|jiāohuòqī shì duō jiǔ?|Wie lang ist die Lieferzeit?
+Sản phẩm này đã ngừng sản xuất.|This item has been discontinued.|这个产品已经停产了。|zhège chǎnpǐn yǐjīng tíngchǎn le.|Dieser Artikel wurde eingestellt.
+Có hàng thay thế không?|Is there a substitute item?|有替代品吗？|yǒu tìdàipǐn ma?|Gibt es einen Ersatzartikel?`},
+{id:'school',n:'Trường học & học tập',g:'学',w:`Học|to study / learn|学习|xuéxí|lernen
+Giáo viên|teacher|老师|lǎoshī|der Lehrer
+Học sinh|student|学生|xuésheng|der Schüler
+Sách|book|书|shū|das Buch
+Bút|pen|笔|bǐ|der Stift
+Vở|notebook|本子|běnzi|das Heft
+Lớp học|classroom|教室|jiàoshì|das Klassenzimmer
+Bài tập về nhà|homework|作业|zuòyè|die Hausaufgabe
+Kỳ thi|exam|考试|kǎoshì|die Prüfung
+Câu hỏi|question|问题|wèntí|die Frage
+Câu trả lời|answer|答案|dá'àn|die Antwort
+Từ vựng|vocabulary|词汇|cíhuì|der Wortschatz
+Ngữ pháp|grammar|语法|yǔfǎ|die Grammatik
+Ngôn ngữ|language|语言|yǔyán|die Sprache
+Đại học|university|大学|dàxué|die Universität
+Hiểu|to understand|懂|dǒng|verstehen
+Ghi nhớ|to remember|记住|jìzhu|sich merken`,p:`Từ này nghĩa là gì?|What does this word mean?|这个词是什么意思？|zhège cí shì shénme yìsi?|Was bedeutet dieses Wort?
+Tôi đang học tiếng Trung.|I'm learning Chinese.|我在学中文。|wǒ zài xué Zhōngwén.|Ich lerne Chinesisch.
+Bạn nói chậm lại được không?|Could you speak more slowly?|你能说慢一点吗？|nǐ néng shuō màn yìdiǎn ma?|Kannst du bitte langsamer sprechen?
+Cái này tiếng Đức nói thế nào?|How do you say this in German?|这个用德语怎么说？|zhège yòng Déyǔ zěnme shuō?|Wie sagt man das auf Deutsch?`},
+{id:'feel',n:'Cảm xúc & tính cách',g:'爱',w:`Vui|happy|高兴|gāoxìng|glücklich
+Buồn|sad|难过|nánguò|traurig
+Giận|angry|生气|shēngqì|wütend
+Mệt|tired|累|lèi|müde
+Sợ|afraid|害怕|hàipà|ängstlich
+Lo lắng|worried|担心|dānxīn|besorgt
+Ngạc nhiên|surprised|惊讶|jīngyà|überrascht
+Chán|bored|无聊|wúliáo|gelangweilt
+Yêu|to love|爱|ài|lieben
+Thích|to like|喜欢|xǐhuan|mögen
+Tốt bụng|kind|善良|shànliáng|freundlich
+Thông minh|clever|聪明|cōngming|klug
+Chăm chỉ|hard-working|努力|nǔlì|fleißig
+Lười|lazy|懒|lǎn|faul
+Hài hước|funny|幽默|yōumò|lustig
+Kiên nhẫn|patient|耐心|nàixīn|geduldig
+Nhút nhát|shy|害羞|hàixiū|schüchtern`,p:`Hôm nay tôi rất vui.|I'm very happy today.|我今天很高兴。|wǒ jīntiān hěn gāoxìng.|Ich bin heute sehr glücklich.
+Bạn sao vậy?|What's wrong?|你怎么了？|nǐ zěnme le?|Was ist los?
+Đừng lo.|Don't worry.|别担心。|bié dānxīn.|Mach dir keine Sorgen.
+Tôi hơi mệt.|I'm a bit tired.|我有点儿累。|wǒ yǒudiǎnr lèi.|Ich bin ein bisschen müde.`},
+{id:'hobby',n:'Sở thích & thể thao',g:'乐',w:`Sở thích|hobby|爱好|àihào|das Hobby
+Thể thao|sport|运动|yùndòng|der Sport
+Bóng đá|football|足球|zúqiú|der Fußball
+Bơi|to swim|游泳|yóuyǒng|schwimmen
+Chạy bộ|to jog|跑步|pǎobù|joggen
+Đọc sách|to read|看书|kàn shū|lesen
+Âm nhạc|music|音乐|yīnyuè|die Musik
+Hát|to sing|唱歌|chànggē|singen
+Nhảy múa|to dance|跳舞|tiàowǔ|tanzen
+Vẽ|to draw|画画|huàhuà|zeichnen
+Phim|film|电影|diànyǐng|der Film
+Chụp ảnh|photography|摄影|shèyǐng|die Fotografie
+Nấu ăn|to cook|做饭|zuòfàn|kochen
+Trò chơi|game|游戏|yóuxì|das Spiel
+Leo núi|hiking|爬山|páshān|wandern
+Yoga|yoga|瑜伽|yújiā|das Yoga`,p:`Bạn có sở thích gì?|What are your hobbies?|你有什么爱好？|nǐ yǒu shénme àihào?|Was sind deine Hobbys?
+Tôi thích nghe nhạc.|I like listening to music.|我喜欢听音乐。|wǒ xǐhuan tīng yīnyuè.|Ich höre gern Musik.
+Cuối tuần bạn thường làm gì?|What do you usually do at weekends?|你周末一般做什么？|nǐ zhōumò yìbān zuò shénme?|Was machst du normalerweise am Wochenende?
+Chúng ta đi xem phim nhé?|Shall we go to the cinema?|我们去看电影吧？|wǒmen qù kàn diànyǐng ba?|Wollen wir ins Kino gehen?`},
+{id:'tech',n:'Công nghệ',g:'网',w:`Điện thoại|mobile phone|手机|shǒujī|das Handy
+Mạng internet|internet|网络|wǎngluò|das Internet
+Wifi|Wi-Fi|无线网|wúxiànwǎng|das WLAN
+Mật khẩu|password|密码|mìmǎ|das Passwort
+Trang web|website|网站|wǎngzhàn|die Webseite
+Ứng dụng|app|应用|yìngyòng|die App
+Tài khoản|account|账号|zhànghào|das Konto
+Tin nhắn|message|消息|xiāoxi|die Nachricht
+Màn hình|screen|屏幕|píngmù|der Bildschirm
+Bàn phím|keyboard|键盘|jiànpán|die Tastatur
+Video|video|视频|shìpín|das Video
+Mạng xã hội|social media|社交媒体|shèjiāo méitǐ|soziale Medien
+Trí tuệ nhân tạo|artificial intelligence|人工智能|réngōng zhìnéng|die künstliche Intelligenz
+Tải xuống|to download|下载|xiàzài|herunterladen
+Sạc pin|to charge|充电|chōngdiàn|aufladen
+Tìm kiếm|to search|搜索|sōusuǒ|suchen
+Gọi điện|to phone|打电话|dǎ diànhuà|anrufen`,p:`Mật khẩu wifi là gì?|What's the Wi-Fi password?|无线网密码是什么？|wúxiànwǎng mìmǎ shì shénme?|Wie ist das WLAN-Passwort?
+Điện thoại tôi hết pin rồi.|My phone's battery is dead.|我的手机没电了。|wǒ de shǒujī méi diàn le.|Mein Handy-Akku ist leer.
+Tôi sẽ nhắn tin cho bạn.|I'll text you.|我给你发消息。|wǒ gěi nǐ fā xiāoxi.|Ich schreibe dir eine Nachricht.`},
+{id:'money',n:'Tiền & ngân hàng',g:'钱',w:`Tiền|money|钱|qián|das Geld
+Tiền mặt|cash|现金|xiànjīn|das Bargeld
+Tiền xu|coin|硬币|yìngbì|die Münze
+Thẻ tín dụng|credit card|信用卡|xìnyòngkǎ|die Kreditkarte
+Tài khoản ngân hàng|bank account|银行账户|yínháng zhànghù|das Bankkonto
+Rút tiền|to withdraw|取钱|qǔ qián|abheben
+Gửi tiền|to deposit|存钱|cún qián|einzahlen
+Chuyển khoản|bank transfer|转账|zhuǎnzhàng|die Überweisung
+Tỷ giá|exchange rate|汇率|huìlǜ|der Wechselkurs
+Lãi suất|interest rate|利率|lìlǜ|der Zinssatz
+Thuế|tax|税|shuì|die Steuer
+Ngân sách|budget|预算|yùsuàn|das Budget
+Tiết kiệm|to save money|省钱|shěng qián|sparen
+Tiêu tiền|to spend|花钱|huā qián|ausgeben
+Nợ|debt|债务|zhàiwù|die Schulden
+Biên lai|receipt|收据|shōujù|die Quittung`,p:`Tôi muốn đổi tiền.|I'd like to exchange money.|我想换钱。|wǒ xiǎng huàn qián.|Ich möchte Geld wechseln.
+Có thể trả bằng thẻ không?|Can I pay by card?|可以刷卡吗？|kěyǐ shuā kǎ ma?|Kann ich mit Karte bezahlen?
+Cho tôi xin biên lai.|Could I have a receipt?|请给我收据。|qǐng gěi wǒ shōujù.|Kann ich bitte eine Quittung haben?`},
+{id:'verb',n:'Động từ thường dùng',g:'做',w:`Là|to be|是|shì|sein
+Có|to have|有|yǒu|haben
+Đi|to go|去|qù|gehen
+Đến|to come|来|lái|kommen
+Làm|to do / make|做|zuò|machen
+Nói|to speak|说|shuō|sprechen
+Nghe|to listen|听|tīng|hören
+Nhìn / xem|to look / watch|看|kàn|sehen
+Viết|to write|写|xiě|schreiben
+Muốn|to want|想要|xiǎng yào|wollen
+Biết|to know|知道|zhīdào|wissen
+Nghĩ|to think|想|xiǎng|denken
+Cho / đưa|to give|给|gěi|geben
+Lấy|to take|拿|ná|nehmen
+Mở|to open|打开|dǎkāi|öffnen
+Đóng|to close|关|guān|schließen
+Ngủ|to sleep|睡觉|shuìjiào|schlafen
+Chờ|to wait|等|děng|warten
+Giúp|to help|帮助|bāngzhù|helfen
+Hỏi|to ask|问|wèn|fragen
+Bắt đầu|to begin|开始|kāishǐ|anfangen
+Kết thúc|to finish|结束|jiéshù|beenden
+Có thể|can|能|néng|können
+Phải|must|必须|bìxū|müssen`,p:`Tôi muốn đi ngủ.|I want to go to sleep.|我想睡觉。|wǒ xiǎng shuìjiào.|Ich will schlafen gehen.
+Bạn có nói được tiếng Anh không?|Can you speak English?|你会说英语吗？|nǐ huì shuō Yīngyǔ ma?|Kannst du Englisch sprechen?
+Chờ tôi một chút.|Wait for me a moment.|等我一下。|děng wǒ yíxià.|Warte kurz auf mich.`},
+{id:'adj',n:'Tính từ thường dùng',g:'好',w:`Tốt|good|好|hǎo|gut
+Xấu (tệ)|bad|坏|huài|schlecht
+Mới|new|新|xīn|neu
+Cũ|old (things)|旧|jiù|alt
+Trẻ|young|年轻|niánqīng|jung
+Đẹp|beautiful|漂亮|piàoliang|schön
+Dài|long|长|cháng|lang
+Ngắn|short|短|duǎn|kurz
+Cao|tall / high|高|gāo|hoch
+Nhanh|fast|快|kuài|schnell
+Chậm|slow|慢|màn|langsam
+Dễ|easy|容易|róngyì|einfach
+Khó|difficult|难|nán|schwierig
+Nhiều|many / much|多|duō|viel
+Ít|few / little|少|shǎo|wenig
+Gần|near|近|jìn|nah
+Xa|far|远|yuǎn|weit
+Bận|busy|忙|máng|beschäftigt
+Quan trọng|important|重要|zhòngyào|wichtig
+Sạch|clean|干净|gānjìng|sauber
+Bẩn|dirty|脏|zāng|schmutzig`,p:`Tiếng Trung không khó lắm.|Chinese isn't very difficult.|中文不太难。|Zhōngwén bú tài nán.|Chinesisch ist nicht so schwer.
+Cái này tốt hơn cái kia.|This one is better than that one.|这个比那个好。|zhège bǐ nàge hǎo.|Das hier ist besser als das da.
+Xa quá!|It's too far!|太远了！|tài yuǎn le!|Das ist zu weit!`},
+{id:'link',n:'Từ nối & trạng từ',g:'和',w:`Và|and|和|hé|und
+Nhưng|but|但是|dànshì|aber
+Hoặc|or|或者|huòzhě|oder
+Bởi vì|because|因为|yīnwèi|weil
+Vì vậy|so / therefore|所以|suǒyǐ|deshalb
+Nếu|if|如果|rúguǒ|wenn
+Cũng|also|也|yě|auch
+Rất|very|很|hěn|sehr
+Đã … rồi|already|已经|yǐjīng|schon
+Vẫn còn|still|还|hái|noch
+Cùng nhau|together|一起|yìqǐ|zusammen
+Luôn luôn|always|总是|zǒngshì|immer
+Thường|often|经常|jīngcháng|oft
+Đôi khi|sometimes|有时候|yǒu shíhou|manchmal
+Không bao giờ|never|从来不|cónglái bù|nie
+Có lẽ|maybe|也许|yěxǔ|vielleicht`,p:`Tôi muốn đi nhưng tôi bận.|I want to go but I'm busy.|我想去，但是我很忙。|wǒ xiǎng qù, dànshì wǒ hěn máng.|Ich will gehen, aber ich bin beschäftigt.
+Nếu mưa thì tôi ở nhà.|If it rains, I'll stay at home.|如果下雨，我就在家。|rúguǒ xià yǔ, wǒ jiù zài jiā.|Wenn es regnet, bleibe ich zu Hause.
+Vì mệt nên tôi đi ngủ sớm.|Because I'm tired, I'm going to bed early.|因为很累，所以我早点睡。|yīnwèi hěn lèi, suǒyǐ wǒ zǎo diǎn shuì.|Weil ich müde bin, gehe ich früh schlafen.`}
+];
+const parse=s=>s.split('\n').map(l=>{const[vi,en,zh,py,de]=l.split('|');return{vi,en,zh,py,de}});
+TOPICS.forEach(t=>{t.W=parse(t.w).map((x,i)=>({...x,k:t.id+':'+i,t:t.id}));t.P=parse(t.p)});
+const ALL=TOPICS.flatMap(t=>t.W);
+
+/* ===== NGỮ PHÁP ===== */
+const GR={
+en:[
+['Thì hiện tại đơn','Diễn tả thói quen, sự thật. Ngôi thứ ba số ít thêm -s/-es.','I <b>work</b> every day. · She <b>works</b> in an office.'],
+['Hiện tại tiếp diễn','be + V-ing: việc đang xảy ra lúc nói hoặc kế hoạch gần.','I <b>am learning</b> German. · We <b>are meeting</b> tomorrow.'],
+['Quá khứ đơn','Động từ có quy tắc thêm -ed; bất quy tắc phải học thuộc (go → went, buy → bought).','I <b>sent</b> the PO yesterday. · They <b>delivered</b> it last week.'],
+['Hiện tại hoàn thành','have/has + V3: kết quả còn liên quan đến hiện tại, hoặc đi với already, yet, since, for.','The supplier <b>has confirmed</b> the date. · I <b>haven\'t received</b> it yet.'],
+['Tương lai','will + V cho quyết định tức thì/dự đoán; be going to + V cho dự định.','I <b>will</b> call you back. · I\'m <b>going to</b> order more.'],
+['Mạo từ a / an / the','a + phụ âm, an + nguyên âm (âm đọc), the cho vật đã xác định.','<b>an</b> email, <b>a</b> quotation, <b>the</b> invoice you sent'],
+['Giới từ thời gian','at + giờ, on + ngày/thứ, in + tháng/năm/buổi.','<b>at</b> 9 am · <b>on</b> Monday · <b>in</b> March · <b>in</b> the morning'],
+['Câu hỏi Wh-','Từ để hỏi + trợ động từ + chủ ngữ + động từ.','<b>When will</b> the goods arrive? · <b>Why did</b> you cancel?'],
+['So sánh','Tính từ ngắn + -er than; tính từ dài: more … than; nhất: the -est / the most.','cheaper <b>than</b> · <b>more</b> expensive <b>than</b> · <b>the cheapest</b>'],
+['Động từ khuyết thiếu','can, could, should, must + V nguyên mẫu (không thêm to, không chia).','Could you <b>send</b> the quote? · You <b>should</b> check the stock.']
+],
+zh:[
+['Thanh điệu','4 thanh + thanh nhẹ: mā (ngang) · má (sắc) · mǎ (hỏi, xuống rồi lên) · mà (nặng, xuống mạnh) · ma (nhẹ).','妈 mā mẹ · 麻 má gai · 马 mǎ ngựa · 骂 mà mắng'],
+['Trật tự câu','Chủ ngữ + thời gian + nơi chốn + động từ + tân ngữ. Thời gian và nơi chốn đứng TRƯỚC động từ.','我<b>明天</b><b>在公司</b>开会。 Ngày mai tôi họp ở công ty.'],
+['Câu với 是 shì','是 nối hai danh từ. Không dùng 是 trước tính từ; dùng 很 hěn.','我<b>是</b>学生。 · 我<b>很</b>忙。 (không nói 我是忙)'],
+['Câu hỏi với 吗 ma','Thêm 吗 vào cuối câu trần thuật để thành câu hỏi có/không.','你忙<b>吗</b>？ · 有替代品<b>吗</b>？'],
+['Lượng từ','Số + lượng từ + danh từ. 个 gè dùng chung; 本 sách; 张 vật phẳng; 杯 cốc; 只 con vật.','三<b>个</b>人 · 一<b>本</b>书 · 一<b>张</b>票 · 一<b>杯</b>茶'],
+['Trợ từ 的 de','Sở hữu hoặc nối định ngữ với danh từ (giống "của").','我<b>的</b>电脑 · 很贵<b>的</b>东西'],
+['Trợ từ 了 le','Đặt sau động từ: hành động đã hoàn thành. Cuối câu: tình huống đã thay đổi.','我买<b>了</b>票。 · 下雨<b>了</b>。'],
+['Phủ định 不 và 没','不 bù: hiện tại/tương lai, thói quen. 没 méi: quá khứ chưa xảy ra, và phủ định của 有.','我<b>不</b>去。 · 我<b>没</b>去。 · <b>没</b>有库存。'],
+['So sánh với 比','A + 比 + B + tính từ. Không thêm 很 vào tính từ.','这个<b>比</b>那个便宜。'],
+['Biến điệu 不 và 一','不 thành bú trước thanh 4; 一 thành yí trước thanh 4, yì trước các thanh khác.','不是 bú shì · 一个 yí ge · 一天 yì tiān']
+],
+de:[
+['Giống của danh từ','Ba giống: der (đực), die (cái), das (trung). Luôn học danh từ kèm mạo từ. Số nhiều luôn là die.','<span class="der">der</span> Tisch · <span class="die">die</span> Lampe · <span class="das">das</span> Buch'],
+['Mẹo đoán giống','-ung, -heit, -keit, -ion → die. -chen, -lein → das. Ngày, tháng, mùa → der.','<span class="die">die</span> Lieferung · <span class="das">das</span> Mädchen · <span class="der">der</span> Montag'],
+['Chia động từ hiện tại','Gốc + đuôi: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.','ich lern<b>e</b> · du lern<b>st</b> · er lern<b>t</b> · wir lern<b>en</b>'],
+['Động từ ở vị trí 2','Trong câu trần thuật, động từ chia luôn đứng vị trí thứ hai, kể cả khi câu mở đầu bằng trạng từ.','Heute <b>bestelle</b> ich. · Morgen <b>kommt</b> die Ware.'],
+['Câu hỏi','Câu hỏi có/không: động từ lên đầu. Câu hỏi W-: từ để hỏi + động từ.','<b>Hast</b> du Zeit? · Wann <b>kommt</b> die Lieferung?'],
+['Bốn cách (Kasus)','Nominativ (chủ ngữ), Akkusativ (tân ngữ trực tiếp), Dativ (gián tiếp), Genitiv (sở hữu). der → den ở Akkusativ.','Ich habe <b>den</b> Schlüssel. · Ich helfe <b>dem</b> Kunden.'],
+['Động từ tách','Tiền tố (an-, auf-, ab-, ein-) tách ra và đứng cuối câu.','anrufen → Ich <b>rufe</b> den Lieferanten <b>an</b>.'],
+['Động từ khuyết thiếu','können, müssen, wollen, sollen, dürfen, möchten: chia ở vị trí 2, động từ chính nguyên mẫu ở cuối.','Ich <b>muss</b> heute die Rechnung <b>bezahlen</b>.'],
+['Thì Perfekt (quá khứ nói)','haben/sein + Partizip II ở cuối. Chuyển động/thay đổi trạng thái dùng sein.','Ich <b>habe</b> bestellt. · Die Ware <b>ist</b> angekommen.'],
+['Phủ định nicht / kein','kein thay cho ein/không mạo từ trước danh từ; nicht cho các trường hợp còn lại.','Ich habe <b>keine</b> Zeit. · Das ist <b>nicht</b> teuer.']
+]};
+
+/* ===== TRẠNG THÁI ===== */
+const KEY='hoc3tieng.v1';
+let S={lang:'en',py:true,auto:true,m:{en:{},zh:{},de:{}},days:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s,m:{en:{},zh:{},de:{},...(s.m||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const tick=()=>{const t=today();S.days[t]=(S.days[t]||0)+1;save()};
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dk(new Date());
+const streak=()=>{const d=new Date();if(!S.days[dk(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dk(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const mark=(k,v)=>{S.m[S.lang][k]=v;save()};
+const st=k=>S.m[S.lang][k];
+
+/* ===== TIỆN ÍCH ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LN={en:'en-US',zh:'zh-CN',de:'de-DE'};
+const NAME={en:'tiếng Anh',zh:'tiếng Trung',de:'tiếng Đức'};
+let voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+const say=(text,lang=S.lang)=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=LN[lang];const v=voices.find(v=>v.lang.replace('_','-').startsWith(LN[lang]))||voices.find(v=>v.lang.startsWith(lang));if(v)u.voice=v;u.rate=lang==='en'?0.95:0.85;speechSynthesis.speak(u)}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const spk=(text,lang=S.lang)=>`<button class="spk" data-say="${esc(text)}" data-sl="${lang}" aria-label="Nghe phát âm">${SPK}</button>`;
+const deHtml=s=>{const m=/^(der|die|das) (.+)$/.exec(s);return m?`<span class="${m[1]}">${m[1]}</span> ${esc(m[2])}`:esc(s)};
+const tgt=(w,l=S.lang)=>w[l];
+const tgtHtml=(w,l=S.lang)=>l==='zh'?`<span class="zh">${esc(w.zh)}</span>`:l==='de'?deHtml(w.de):esc(w.en);
+const sub=(w,l=S.lang)=>l==='zh'&&S.py?`<div class="py">${esc(w.py)}</div>`:'';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}]+/gu,'');
+const okType=(inp,w)=>{const a=norm(inp);if(!a)return false;const L=S.lang;if(L==='zh')return a===norm(w.zh)||a===norm(w.py);if(L==='de'){const d=w.de;return a===norm(d)||a===norm(d.replace(/^(der|die|das) /,''))}return w.en.split(' / ').some(x=>norm(x)===a||norm(x.replace(/^to /,''))===a)};
+
+/* ===== GIAO DIỆN ===== */
+const main=document.getElementById('app');
+let view={tab:'home',topic:null,mode:'cards'};
+let sess=null;
+
+function setLang(l){S.lang=l;save();document.body.dataset.l=l;document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));if(sess&&view.topic)startMode(view.mode);else render()}
+function setTab(t){view.tab=t;view.topic=null;sess=null;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));render()}
+
+function render(){
+  const v=view;
+  if(v.topic)return renderTopic();
+  if(v.tab==='home')return renderHome();
+  if(v.tab==='review')return renderReview();
+  if(v.tab==='grammar')return renderGrammar();
+  if(v.tab==='search')return renderSearch();
+}
+const put=h=>{main.innerHTML='<div class="in">'+h+'</div>'};
+
+function renderHome(){
+  const L=S.lang,d=new Date(),seed=d.getFullYear()*400+d.getMonth()*31+d.getDate();
+  const w=ALL[seed%ALL.length];
+  const known=ALL.filter(x=>S.m[L][x.k]==='k').length,learn=ALL.filter(x=>S.m[L][x.k]==='l').length;
+  const others=['en','zh','de'].filter(x=>x!==L).map(x=>`<span>${x==='en'?'Anh':x==='zh'?'Trung':'Đức'}: ${tgtHtml(w,x)}${x==='zh'?' ('+esc(w.py)+')':''}</span>`).join('');
+  put(`<div class="hero">
+    <section class="wod" aria-label="Từ của ngày">
+      <small>Từ của ngày · ${esc(TOPICS.find(t=>t.id===w.t).n)}</small>
+      <div class="row" style="gap:14px"><div class="big">${tgtHtml(w)}</div>${spk(tgt(w))}</div>
+      ${sub(w)}
+      <div class="mean">${esc(w.vi)}</div>
+      <div class="others">${others}</div>
+    </section>
+    <section class="stats" aria-label="Thống kê">
+      <div class="stat"><b>${known}</b><span>từ đã nhớ (${NAME[L]})</span></div>
+      <div class="stat"><b>${learn}</b><span>từ cần ôn</span></div>
+      <div class="stat"><b>${streak()}</b><span>ngày học liên tiếp</span></div>
+      <div class="stat"><b>${S.days[today()]||0}</b><span>lượt luyện hôm nay</span></div>
+      <div class="stat" style="grid-column:1/-1"><span>Tổng tiến độ ${NAME[L]}: ${known}/${ALL.length} từ</span><div class="bar" style="margin-top:8px"><i style="width:${(known/ALL.length*100).toFixed(1)}%"></i></div></div>
+    </section></div>
+    <h2 style="margin-top:32px">${TOPICS.length} chủ đề · ${ALL.length} từ · ${TOPICS.reduce((a,t)=>a+t.P.length,0)} mẫu câu</h2>
+    <div class="grid">${TOPICS.map(t=>{const k=t.W.filter(x=>S.m[L][x.k]==='k').length;return`<button class="tp" data-topic="${t.id}"><span class="g zh">${esc(t.g)}</span><b>${esc(t.n)}</b><span>${t.W.length} từ · ${t.P.length} mẫu câu · đã nhớ ${k}</span><div class="bar"><i style="width:${(k/t.W.length*100).toFixed(0)}%"></i></div></button>`}).join('')}</div>`);
+}
+
+const MODES=[['cards','Thẻ ghi nhớ'],['quiz','Trắc nghiệm'],['listen','Luyện nghe'],['type','Luyện gõ'],['list','Bảng từ'],['phr','Mẫu câu']];
+function openTopic(id){view.topic=id;startMode('cards')}
+function startMode(m,words){
+  view.mode=m;const t=TOPICS.find(t=>t.id===view.topic);
+  const pool=words||(t?t.W:[]);
+  if(m==='cards')sess={q:shuf(pool),i:0,flip:false,pool};
+  else if(m==='quiz'||m==='listen'||m==='type')sess={q:shuf(pool).slice(0,10),i:0,score:0,done:null,pool};
+  else sess={pool};
+  renderTopic();
+}
+function topicHead(title,back){
+  return`<div class="top"><div class="row"><button class="btn" id="back">← ${back}</button><h2 style="margin:0">${esc(title)}</h2></div>
+  <div class="row"><button class="btn" id="py" aria-pressed="${S.py}" ${S.lang!=='zh'?'hidden':''}>Pinyin</button><button class="btn" id="auto" aria-pressed="${S.auto}">Tự đọc</button></div></div>
+  <div class="modes" role="tablist" style="margin-bottom:20px">${MODES.filter(([k])=>view.topic!=='@review'||k!=='phr').map(([k,n])=>`<button class="btn" data-mode="${k}" aria-pressed="${view.mode===k}">${n}</button>`).join('')}</div>`;
+}
+function renderTopic(){
+  const isR=view.topic==='@review';
+  const t=isR?{n:'Ôn tập từ cần nhớ',W:sess.pool,P:[]}:TOPICS.find(x=>x.id===view.topic);
+  let h=topicHead(t.n,isR?'Ôn tập':'Chủ đề');
+  const m=view.mode,L=S.lang;
+  if(!sess.pool.length){put(h+'<p class="empty">Không có từ nào.</p>');return}
+  if(m==='cards'){
+    const w=sess.q[sess.i];
+    if(!w){h+=`<div class="wrap empty"><p>Xong một vòng ${sess.q.length} thẻ.</p><div class="row" style="justify-content:center"><button class="btn p" data-mode="cards">Học lại</button><button class="btn" data-mode="quiz">Làm trắc nghiệm</button></div></div>`;put(h);return}
+    h+=`<div class="wrap"><div class="row" style="justify-content:space-between"><span class="pill">${sess.i+1} / ${sess.q.length}</span><span class="pill">${st(w.k)==='k'?'Đã nhớ':st(w.k)==='l'?'Đang học':'Mới'}</span></div>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Lật thẻ">
+      ${sess.flip?`<div class="big" style="font-size:clamp(30px,5vw,44px)">${esc(w.vi)}</div><div class="others" style="justify-content:center">${['en','zh','de'].filter(x=>x!==L).map(x=>`<span>${tgtHtml(w,x)}${x==='zh'?' · '+esc(w.py):''}</span>`).join('')}</div><div class="row" style="justify-content:center;gap:14px"><div style="font-size:24px;font-weight:700">${tgtHtml(w)}</div>${spk(tgt(w))}</div>${L==='zh'?`<div class="py">${esc(w.py)}</div>`:''}`
+      :`<div class="big">${tgtHtml(w)}</div>${sub(w)}<div class="row" style="justify-content:center">${spk(tgt(w))}</div><div class="hint">Chạm thẻ hoặc nhấn Space để lật</div>`}
+    </div>
+    <div class="row" style="justify-content:center"><button class="btn no" id="c-no">Chưa nhớ</button><button class="btn" id="c-flip">Lật thẻ</button><button class="btn ok" id="c-ok">Đã nhớ</button></div></div>`;
+    put(h);if(!sess.flip&&S.auto&&!sess.spoke){sess.spoke=1;say(tgt(w))}
+    return;
+  }
+  if(m==='quiz'||m==='listen'||m==='type'){
+    const w=sess.q[sess.i];
+    if(!w){const n=sess.q.length,sc=sess.score;h+=`<div class="wrap empty"><div class="big">${sc}/${n}</div><p>${sc===n?'Tuyệt vời, đúng hết.':sc>=n*0.7?'Tốt lắm. Từ sai đã được thêm vào mục Ôn tập.':'Cần luyện thêm. Từ sai đã được thêm vào mục Ôn tập.'}</p><div class="row" style="justify-content:center"><button class="btn p" data-mode="${m}">Làm lại</button><button class="btn" data-mode="cards">Thẻ ghi nhớ</button></div></div>`;put(h);return}
+    if(!sess.cur||sess.cur.k!==w.k){
+      const rev=m==='quiz'&&Math.random()<.5;
+      const opts=shuf([w,...shuf((sess.pool.length>=4?sess.pool:ALL).filter(x=>x.k!==w.k)).slice(0,3)]);
+      sess.cur={k:w.k,rev,opts};sess.done=null;
+    }
+    const c=sess.cur;
+    h+=`<div class="wrap"><div class="row" style="justify-content:space-between"><span class="pill">Câu ${sess.i+1} / ${sess.q.length}</span><span class="pill">Đúng ${sess.score}</span></div>`;
+    if(m==='quiz'){
+      h+=`<div class="card" style="cursor:default;min-height:200px">${c.rev?`<div class="hint">Chọn từ ${NAME[L]} nghĩa là</div><div class="big" style="font-size:clamp(28px,5vw,44px)">${esc(w.vi)}</div>`:`<div class="hint">Nghĩa của từ này là gì?</div><div class="big">${tgtHtml(w)}</div>${sub(w)}<div class="row" style="justify-content:center">${spk(tgt(w))}</div>`}</div>
+      <div class="opts">${c.opts.map((o,i)=>`<button class="opt ${sess.done?(o.k===w.k?'r':sess.done===o.k?'w':''):''}" data-opt="${o.k}" ${sess.done?'disabled':''}>${c.rev?tgtHtml(o)+(L==='zh'&&S.py?`<div class="py" style="font-size:14px">${esc(o.py)}</div>`:''):esc(o.vi)}</button>`).join('')}</div>`;
+    }else if(m==='listen'){
+      h+=`<div class="card" style="cursor:default;min-height:200px"><div class="hint">Nghe và chọn nghĩa đúng</div><button class="spk" style="width:88px;height:88px" data-say="${esc(tgt(w))}" data-sl="${L}" aria-label="Nghe lại">${SPK}</button>${sess.done?`<div class="big" style="font-size:32px">${tgtHtml(w)}</div>${sub(w)}`:'<div class="hint">Chạm loa để nghe lại</div>'}</div>
+      <div class="opts">${c.opts.map(o=>`<button class="opt ${sess.done?(o.k===w.k?'r':sess.done===o.k?'w':''):''}" data-opt="${o.k}" ${sess.done?'disabled':''}>${esc(o.vi)}</button>`).join('')}</div>`;
+    }else{
+      h+=`<div class="card" style="cursor:default;min-height:180px"><div class="hint">Gõ từ ${NAME[L]}${L==='zh'?' (chữ Hán hoặc pinyin, không cần dấu)':L==='de'?' (có hoặc không mạo từ)':''}</div><div class="big" style="font-size:clamp(28px,5vw,44px)">${esc(w.vi)}</div></div>
+      <form id="tf" class="row" style="flex-wrap:nowrap"><input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu trả lời" ${sess.done?'disabled':''}><button class="btn p" ${sess.done?'disabled':''}>Kiểm tra</button></form>
+      <div class="fb ${sess.done==='ok'?'r':sess.done?'w':''}">${sess.done==='ok'?'Chính xác: ':sess.done?'Đáp án: ':''}${sess.done?tgtHtml(w)+(L==='zh'?' · '+esc(w.py):''):''}</div>`;
+    }
+    if(sess.done)h+=`<div class="row" style="justify-content:center"><button class="btn p" id="next">${sess.i+1<sess.q.length?'Câu tiếp':'Xem kết quả'} →</button></div>`;
+    h+='</div>';put(h);
+    if(m==='type'&&!sess.done)document.getElementById('ti').focus();
+    if(m==='listen'&&!sess.done&&!sess.spoke){sess.spoke=1;say(tgt(w))}
+    if(sess.done&&document.getElementById('next'))document.getElementById('next').focus();
+    return;
+  }
+  if(m==='list'){
+    h+=`<div class="legend" style="margin-bottom:10px"><span>Mạo từ tiếng Đức:</span><span class="der">der · giống đực</span><span class="die">die · giống cái / số nhiều</span><span class="das">das · giống trung</span></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Tiếng Việt</th><th>English</th><th>中文</th><th>Deutsch</th><th>Trạng thái</th></tr></thead><tbody>${t.W.map(w=>`<tr><td><b>${esc(w.vi)}</b></td><td><span class="row" style="flex-wrap:nowrap">${spk(w.en,'en')}${esc(w.en)}</span></td><td><span class="row" style="flex-wrap:nowrap">${spk(w.zh,'zh')}<span><span class="zh" style="font-size:18px">${esc(w.zh)}</span><span class="s">${esc(w.py)}</span></span></span></td><td><span class="row" style="flex-wrap:nowrap">${spk(w.de,'de')}<span>${deHtml(w.de)}</span></span></td><td><button class="btn" data-tog="${w.k}" style="min-width:96px">${st(w.k)==='k'?'Đã nhớ':st(w.k)==='l'?'Đang học':'Mới'}</button></td></tr>`).join('')}</tbody></table></div>
+    <p style="color:var(--mut);font-size:14px">Trạng thái tính riêng cho ${NAME[L]}. Bấm để đổi: Mới → Đang học → Đã nhớ.</p>`;
+    put(h);return;
+  }
+  if(m==='phr'){
+    h+=`<div class="wrap" style="max-width:860px">${t.P.map(p=>`<div class="ph">${spk(tgt(p))}<div><div class="t">${tgtHtml(p)}</div>${L==='zh'?`<div class="py">${esc(p.py)}</div>`:''}<div class="v">${esc(p.vi)}</div><details style="margin-top:6px;color:var(--mut);font-size:14px"><summary>Hai ngôn ngữ còn lại</summary>${['en','zh','de'].filter(x=>x!==L).map(x=>`<div class="row" style="margin-top:6px">${spk(p[x],x)}<span>${x==='zh'?`<span class="zh">${esc(p.zh)}</span> · ${esc(p.py)}`:esc(p[x])}</span></div>`).join('')}</details></div></div>`).join('')}</div>`;
+    put(h);return;
+  }
+}
+
+function answer(k){
+  const w=sess.q[sess.i];if(sess.done)return;
+  const ok=k===w.k;sess.done=ok?'ok':k;if(ok){sess.score++;mark(w.k,'k')}else mark(w.k,'l');
+  tick();if(view.mode!=='listen'||!ok)say(tgt(w));renderTopic();
+}
+
+function renderReview(){
+  const L=S.lang,lw=ALL.filter(x=>S.m[L][x.k]==='l');
+  const byT=TOPICS.map(t=>[t,t.W.filter(x=>S.m[L][x.k]==='l').length]).filter(x=>x[1]);
+  put(`<h2>Ôn tập ${NAME[L]}</h2>
+  ${lw.length?`<p>Bạn có <b>${lw.length}</b> từ đang học. Từ trả lời sai hoặc bấm "Chưa nhớ" sẽ tự vào đây; trả lời đúng sẽ chuyển sang "Đã nhớ".</p>
+  <div class="row" style="margin:16px 0"><button class="btn p" id="rv-cards">Ôn bằng thẻ</button><button class="btn" id="rv-quiz">Trắc nghiệm</button><button class="btn" id="rv-listen">Luyện nghe</button><button class="btn" id="rv-type">Luyện gõ</button></div>
+  <div class="grid">${byT.map(([t,n])=>`<button class="tp" data-topic="${t.id}"><span class="g zh">${esc(t.g)}</span><b>${esc(t.n)}</b><span>${n} từ cần ôn</span></button>`).join('')}</div>`
+  :`<div class="empty"><p>Chưa có từ nào cần ôn cho ${NAME[L]}.</p><p>Học một chủ đề bằng thẻ ghi nhớ hoặc trắc nghiệm; những từ chưa nhớ sẽ xuất hiện ở đây.</p><button class="btn p" id="rv-rand">Học 10 từ ngẫu nhiên</button></div>`}`);
+}
+
+function renderGrammar(){
+  const L=S.lang;
+  put(`<h2>Ngữ pháp cốt lõi ${NAME[L]}</h2><p style="color:var(--mut);margin-top:-6px">Đổi ngôn ngữ ở góc trên để xem phần ngữ pháp tương ứng.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${GR[L].map(([h,p,e])=>`<div class="gr"><h3>${h}</h3><p>${p}</p><div class="ex ${L==='zh'?'zh':''}">${e}</div></div>`).join('')}</div>`);
+}
+
+function renderSearch(q=''){
+  put(`<h2>Tra từ</h2><input type="search" id="q" placeholder="Gõ tiếng Việt, English, 中文, pinyin hoặc Deutsch" value="${esc(q)}" aria-label="Tìm từ"><div id="res" style="margin-top:16px"></div>`);
+  const i=document.getElementById('q');i.focus();i.setSelectionRange(q.length,q.length);doSearch(q);
+}
+function doSearch(q){
+  const n=norm(q),r=document.getElementById('res');if(!r)return;
+  if(!n){r.innerHTML=`<p style="color:var(--mut)">Tìm trong ${ALL.length} từ của ${TOPICS.length} chủ đề.</p>`;return}
+  const hit=ALL.filter(w=>[w.vi,w.en,w.zh,w.py,w.de].some(x=>norm(x).includes(n))).slice(0,60);
+  r.innerHTML=hit.length?`<div class="scroll"><table class="stack"><thead><tr><th>Tiếng Việt</th><th>English</th><th>中文</th><th>Deutsch</th><th>Chủ đề</th></tr></thead><tbody>${hit.map(w=>`<tr><td><b>${esc(w.vi)}</b></td><td><span class="row" style="flex-wrap:nowrap">${spk(w.en,'en')}${esc(w.en)}</span></td><td><span class="row" style="flex-wrap:nowrap">${spk(w.zh,'zh')}<span><span class="zh" style="font-size:18px">${esc(w.zh)}</span><span class="s">${esc(w.py)}</span></span></span></td><td><span class="row" style="flex-wrap:nowrap">${spk(w.de,'de')}<span>${deHtml(w.de)}</span></span></td><td><button class="btn" data-topic="${w.t}">${esc(TOPICS.find(t=>t.id===w.t).n)}</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Không tìm thấy.</p>';
+}
+
+/* ===== SỰ KIỆN ===== */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-say],#card');if(!b)return;
+  if(b.dataset.say!==undefined){e.stopPropagation();say(b.dataset.say,b.dataset.sl);return}
+  if(b.dataset.lang)return setLang(b.dataset.lang);
+  if(b.dataset.tab)return setTab(b.dataset.tab);
+  if(b.dataset.topic){openTopic(b.dataset.topic);window.scrollTo(0,0);return}
+  if(b.dataset.mode)return startMode(b.dataset.mode,view.topic==='@review'?sess.pool:undefined);
+  if(b.dataset.opt)return answer(b.dataset.opt);
+  if(b.dataset.tog){const k=b.dataset.tog,c=st(k),n=c==='k'?undefined:c==='l'?'k':'l';if(n)mark(k,n);else{delete S.m[S.lang][k];save()}renderTopic();return}
+  switch(b.id){
+    case 'back':{const r=view.topic==='@review';view.topic=null;sess=null;r?setTab('review'):render();return}
+    case 'py':S.py=!S.py;save();renderTopic();return;
+    case 'auto':S.auto=!S.auto;save();renderTopic();return;
+    case 'card':case 'c-flip':sess.flip=!sess.flip;renderTopic();return;
+    case 'c-ok':case 'c-no':{const w=sess.q[sess.i];mark(w.k,b.id==='c-ok'?'k':'l');tick();sess.i++;sess.flip=false;sess.spoke=0;renderTopic();return}
+    case 'next':sess.i++;sess.cur=null;sess.done=null;sess.spoke=0;renderTopic();return;
+    case 'rv-cards':case 'rv-quiz':case 'rv-listen':case 'rv-type':{const lw=ALL.filter(x=>st(x.k)==='l');view.topic='@review';startMode(b.id.slice(3),lw);return}
+    case 'rv-rand':view.topic='@review';startMode('cards',shuf(ALL).slice(0,10));return;
+  }
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='tf')return;e.preventDefault();const w=sess.q[sess.i],v=document.getElementById('ti').value;if(!v.trim())return;const ok=okType(v,w);sess.done=ok?'ok':'no';if(ok){sess.score++;mark(w.k,'k')}else mark(w.k,'l');tick();say(tgt(w));renderTopic()});
+document.addEventListener('input',e=>{if(e.target.id==='q')doSearch(e.target.value)});
+document.addEventListener('keydown',e=>{
+  if(!view.topic||!sess)return;if(e.target.matches('input'))return;
+  if(view.mode==='cards'){if(e.key===' '||e.key==='Enter'){e.preventDefault();sess.flip=!sess.flip;renderTopic()}else if(e.key==='ArrowRight')document.getElementById('c-ok')?.click();else if(e.key==='ArrowLeft')document.getElementById('c-no')?.click()}
+  else if((view.mode==='quiz'||view.mode==='listen')&&/^[1-4]$/.test(e.key)&&!sess.done){const o=document.querySelectorAll('[data-opt]')[+e.key-1];o&&o.click()}
+});
+
+setLang(S.lang);
+}
+</script>
+</body>
+</html>
