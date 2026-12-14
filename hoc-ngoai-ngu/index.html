@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Học 3 thứ tiếng</title>
-<meta name="claude:search" content="Ứng dụng học từ vựng tiếng Anh, tiếng Trung và tiếng Đức theo chủ đề, giải nghĩa bằng tiếng Việt. Có thẻ ghi nhớ, trắc nghiệm, luyện nghe, luyện gõ, mẫu câu, ngữ pháp cơ bản, tra từ và ôn tập các từ chưa nhớ. Giao diện thẻ màu theo từng ngôn ngữ, đọc phát âm bằng giọng máy. Giống một app học ngoại ngữ kiểu flashcard.">
+<meta name="claude:search" content="Ứng dụng học từ vựng tiếng Anh, tiếng Trung và tiếng Đức theo chủ đề, giải nghĩa bằng tiếng Việt. Có thẻ ghi nhớ, trắc nghiệm, luyện nghe, luyện gõ, mẫu câu, ngữ pháp từ cơ bản đến nâng cao theo cấp độ, tra từ và ôn tập các từ chưa nhớ. Giao diện thẻ màu theo từng ngôn ngữ, đọc phát âm bằng giọng máy. Giống một app học ngoại ngữ kiểu flashcard.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Học 3 tiếng">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -110,7 +117,7 @@ footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
   <button id="t-search" data-tab="search" role="tab" aria-selected="false">Tra từ</button>
 </div></nav>
 <main id="app" class="band"><div class="in"><p>Đang tải…</p></div></main>
-<footer class="band"><div class="in">Tiến độ lưu trên trình duyệt này. Phát âm dùng giọng đọc có sẵn của thiết bị; nếu không nghe được tiếng Trung hoặc tiếng Đức, hãy cài thêm giọng đọc cho ngôn ngữ đó trong cài đặt máy.</div></footer>
+<footer class="band"><div class="in"><div class="row" style="margin-bottom:10px"><button class="btn p" id="install" hidden>Cài app lên máy</button></div><p style="margin:0 0 8px"><b>Dùng như app, không cần mạng:</b> mở trang bằng Chrome (Android/máy tính) rồi bấm "Cài app lên máy" hoặc menu ⋮ → "Cài đặt ứng dụng". Trên iPhone, mở bằng Safari → nút Chia sẻ → "Thêm vào MH chính". Sau lần mở đầu tiên, app chạy được cả khi không có mạng.</p>Tiến độ lưu trên trình duyệt này. Phát âm dùng giọng đọc có sẵn của thiết bị; nếu không nghe được tiếng Trung hoặc tiếng Đức, hãy cài thêm giọng đọc cho ngôn ngữ đó trong cài đặt máy.</div></footer>
 
 <script>
 {
@@ -132,7 +139,23 @@ Tôi khỏe|I'm fine|我很好|wǒ hěn hǎo|Mir geht's gut
 Rất vui được gặp bạn|nice to meet you|很高兴认识你|hěn gāoxìng rènshi nǐ|Freut mich
 Hẹn gặp lại|see you later|回头见|huítóu jiàn|Bis später
 Tên|name|名字|míngzi|der Name
-Bạn bè|friend|朋友|péngyou|der Freund`,p:`Bạn tên là gì?|What's your name?|你叫什么名字？|nǐ jiào shénme míngzi?|Wie heißt du?
+Bạn bè|friend|朋友|péngyou|der Freund
+Chào buổi chiều|good afternoon|下午好|xiàwǔ hǎo|Guten Tag
+Chào mừng|welcome|欢迎|huānyíng|willkommen
+Chúc mừng|congratulations|恭喜|gōngxǐ|Herzlichen Glückwunsch
+Chúc mừng sinh nhật|happy birthday|生日快乐|shēngrì kuàilè|Alles Gute zum Geburtstag
+Chúc may mắn|good luck|祝你好运|zhù nǐ hǎoyùn|Viel Glück
+Không sao đâu|it doesn't matter|没关系|méi guānxi|Macht nichts
+Được / OK|okay|好的|hǎo de|in Ordnung
+Đương nhiên|of course|当然|dāngrán|natürlich
+Ông / Ngài|Mr.|先生|xiānsheng|Herr
+Bà / Cô|Mrs. / Ms.|女士|nǚshì|Frau
+Người|person|人|rén|der Mensch
+Hàng xóm|neighbour|邻居|línjū|der Nachbar
+Khách|guest|客人|kèrén|der Gast
+Giới thiệu|to introduce|介绍|jièshào|vorstellen
+Gặp mặt|to meet|见面|jiànmiàn|treffen
+Lâu rồi không gặp|long time no see|好久不见|hǎojiǔ bú jiàn|Lange nicht gesehen`,p:`Bạn tên là gì?|What's your name?|你叫什么名字？|nǐ jiào shénme míngzi?|Wie heißt du?
 Tôi tên là Chloe.|My name is Chloe.|我叫Chloe。|wǒ jiào Chloe.|Ich heiße Chloe.
 Bạn đến từ đâu?|Where are you from?|你是哪国人？|nǐ shì nǎ guó rén?|Woher kommst du?
 Tôi đến từ Việt Nam.|I'm from Vietnam.|我是越南人。|wǒ shì Yuènán rén.|Ich komme aus Vietnam.
@@ -157,7 +180,22 @@ Khi nào|when|什么时候|shénme shíhou|wann
 Tại sao|why|为什么|wèishénme|warum
 Như thế nào|how|怎么|zěnme|wie
 Bao nhiêu|how many / how much|多少|duōshao|wie viel
-Cái nào|which|哪个|nǎge|welcher`,p:`Đây là cái gì?|What is this?|这是什么？|zhè shì shénme?|Was ist das?
+Cái nào|which|哪个|nǎge|welcher
+Các bạn|you (plural)|你们|nǐmen|ihr
+Nó|it|它|tā|es
+Của bạn|your|你的|nǐ de|dein
+Của anh ấy|his|他的|tā de|sein
+Của chúng tôi|our|我们的|wǒmen de|unser
+Mọi người|everyone|大家|dàjiā|alle
+Ai đó|somebody|有人|yǒu rén|jemand
+Không ai|nobody|没有人|méiyǒu rén|niemand
+Cái gì đó|something|什么东西|shénme dōngxi|etwas
+Tất cả|everything|所有|suǒyǒu|alles
+Mỗi|every / each|每|měi|jeder
+Bản thân|oneself|自己|zìjǐ|selbst
+Bao lâu|how long|多久|duō jiǔ|wie lange
+Mấy (số nhỏ)|how many (small number)|几|jǐ|wie viele
+Những cái này|these|这些|zhèxiē|diese`,p:`Đây là cái gì?|What is this?|这是什么？|zhè shì shénme?|Was ist das?
 Anh ấy là ai?|Who is he?|他是谁？|tā shì shéi?|Wer ist er?
 Bạn sống ở đâu?|Where do you live?|你住在哪里？|nǐ zhù zài nǎlǐ?|Wo wohnst du?
 Tại sao bạn học tiếng Đức?|Why are you learning German?|你为什么学德语？|nǐ wèishénme xué Déyǔ?|Warum lernst du Deutsch?
@@ -179,7 +217,26 @@ Một nghìn|one thousand|一千|yìqiān|tausend
 Mười nghìn|ten thousand|一万|yíwàn|zehntausend
 Một triệu|one million|一百万|yìbǎi wàn|eine Million
 Thứ nhất|first|第一|dì yī|erste
-Một nửa|half|一半|yíbàn|die Hälfte`,p:`Bạn bao nhiêu tuổi?|How old are you?|你多大了？|nǐ duō dà le?|Wie alt bist du?
+Một nửa|half|一半|yíbàn|die Hälfte
+Mười một|eleven|十一|shíyī|elf
+Mười hai|twelve|十二|shí'èr|zwölf
+Mười lăm|fifteen|十五|shíwǔ|fünfzehn
+Ba mươi|thirty|三十|sānshí|dreißig
+Bốn mươi|forty|四十|sìshí|vierzig
+Năm mươi|fifty|五十|wǔshí|fünfzig
+Chín mươi chín|ninety-nine|九十九|jiǔshíjiǔ|neunundneunzig
+Một trăm lẻ một|one hundred and one|一百零一|yìbǎi líng yī|hunderteins
+Thứ hai (thứ tự)|second|第二|dì èr|zweite
+Thứ ba (thứ tự)|third|第三|dì sān|dritte
+Cuối cùng (thứ tự)|last|最后|zuìhòu|letzte
+Hai (cái)|two (of something)|两|liǎng|zwei Stück
+Phần trăm|percent|百分之|bǎifēnzhī|das Prozent
+Con số|number|号码|hàomǎ|die Nummer
+Đôi / cặp|pair|一对|yí duì|das Paar
+Tá (12 cái)|dozen|一打|yì dá|das Dutzend
+Gấp đôi|double|双倍|shuāngbèi|doppelt
+Cộng|plus|加|jiā|plus
+Trừ|minus|减|jiǎn|minus`,p:`Bạn bao nhiêu tuổi?|How old are you?|你多大了？|nǐ duō dà le?|Wie alt bist du?
 Tôi 23 tuổi.|I'm 23 years old.|我二十三岁。|wǒ èrshísān suì.|Ich bin dreiundzwanzig Jahre alt.
 Số điện thoại của bạn là gì?|What's your phone number?|你的电话号码是多少？|nǐ de diànhuà hàomǎ shì duōshao?|Wie ist deine Telefonnummer?
 Tôi cần ba cái.|I need three of them.|我需要三个。|wǒ xūyào sān ge.|Ich brauche drei Stück.`},
@@ -202,7 +259,27 @@ Buổi tối|evening|晚上|wǎnshang|der Abend
 Cuối tuần|weekend|周末|zhōumò|das Wochenende
 Sớm|early|早|zǎo|früh
 Muộn|late|晚|wǎn|spät
-Mấy giờ rồi?|What time is it?|几点了？|jǐ diǎn le?|Wie spät ist es?`,p:`Bây giờ là 3 giờ.|It's three o'clock.|现在三点。|xiànzài sān diǎn.|Es ist drei Uhr.
+Mấy giờ rồi?|What time is it?|几点了？|jǐ diǎn le?|Wie spät ist es?
+Thứ Ba|Tuesday|星期二|xīngqī'èr|der Dienstag
+Thứ Tư|Wednesday|星期三|xīngqīsān|der Mittwoch
+Thứ Năm|Thursday|星期四|xīngqīsì|der Donnerstag
+Thứ Bảy|Saturday|星期六|xīngqīliù|der Samstag
+Tháng Một|January|一月|yīyuè|der Januar
+Tháng Sáu|June|六月|liùyuè|der Juni
+Tháng Mười Hai|December|十二月|shí'èryuè|der Dezember
+Giây|second (time)|秒|miǎo|die Sekunde
+Buổi trưa|noon|中午|zhōngwǔ|der Mittag
+Nửa đêm|midnight|半夜|bànyè|die Mitternacht
+Ngày kia|the day after tomorrow|后天|hòutiān|übermorgen
+Hôm kia|the day before yesterday|前天|qiántiān|vorgestern
+Tuần sau|next week|下个星期|xià ge xīngqī|nächste Woche
+Tuần trước|last week|上个星期|shàng ge xīngqī|letzte Woche
+Năm nay|this year|今年|jīnnián|dieses Jahr
+Ngày lễ|public holiday|节日|jiérì|der Feiertag
+Sinh nhật|birthday|生日|shēngrì|der Geburtstag
+Lịch|calendar|日历|rìlì|der Kalender
+Nửa tiếng|half an hour|半个小时|bàn ge xiǎoshí|eine halbe Stunde
+Mỗi ngày|every day|每天|měitiān|jeden Tag`,p:`Bây giờ là 3 giờ.|It's three o'clock.|现在三点。|xiànzài sān diǎn.|Es ist drei Uhr.
 Hôm nay là thứ mấy?|What day is it today?|今天星期几？|jīntiān xīngqī jǐ?|Welcher Tag ist heute?
 Hẹn gặp bạn vào thứ Hai.|See you on Monday.|星期一见。|xīngqīyī jiàn.|Bis Montag.
 Tôi bận cả tuần.|I'm busy all week.|我这周都很忙。|wǒ zhè zhōu dōu hěn máng.|Ich bin die ganze Woche beschäftigt.`},
@@ -222,7 +299,24 @@ Chồng|husband|丈夫|zhàngfu|der Ehemann
 Vợ|wife|妻子|qīzi|die Ehefrau
 Con cái|children|孩子|háizi|die Kinder
 Họ hàng|relatives|亲戚|qīnqi|die Verwandten
-Em bé|baby|婴儿|yīng'ér|das Baby`,p:`Nhà bạn có mấy người?|How many people are in your family?|你家有几口人？|nǐ jiā yǒu jǐ kǒu rén?|Wie groß ist deine Familie?
+Em bé|baby|婴儿|yīng'ér|das Baby
+Cháu (của ông bà)|grandchild|孙子|sūnzi|das Enkelkind
+Cô / dì|aunt|阿姨|āyí|die Tante
+Chú / bác|uncle|叔叔|shūshu|der Onkel
+Anh chị em họ|cousin|表兄弟姐妹|biǎo xiōngdì jiěmèi|der Cousin
+Anh chị em ruột|siblings|兄弟姐妹|xiōngdì jiěmèi|die Geschwister
+Bạn trai|boyfriend|男朋友|nánpéngyou|der feste Freund
+Bạn gái|girlfriend|女朋友|nǚpéngyou|die feste Freundin
+Kết hôn|to marry|结婚|jiéhūn|heiraten
+Đám cưới|wedding|婚礼|hūnlǐ|die Hochzeit
+Ly hôn|divorce|离婚|líhūn|die Scheidung
+Đàn ông|man|男人|nánrén|der Mann
+Phụ nữ|woman|女人|nǚrén|die Frau
+Bé trai|boy|男孩|nánhái|der Junge
+Bé gái|girl|女孩|nǚhái|das Mädchen
+Mẹ chồng / mẹ vợ|mother-in-law|婆婆|pópo|die Schwiegermutter
+Độc thân|single|单身|dānshēn|ledig
+Sống chung|to live together|一起住|yìqǐ zhù|zusammenleben`,p:`Nhà bạn có mấy người?|How many people are in your family?|你家有几口人？|nǐ jiā yǒu jǐ kǒu rén?|Wie groß ist deine Familie?
 Nhà tôi có bốn người.|There are four people in my family.|我家有四口人。|wǒ jiā yǒu sì kǒu rén.|Wir sind vier Personen in meiner Familie.
 Tôi có một em gái.|I have a younger sister.|我有一个妹妹。|wǒ yǒu yí ge mèimei.|Ich habe eine jüngere Schwester.
 Bố mẹ tôi sống ở Hà Nội.|My parents live in Hanoi.|我父母住在河内。|wǒ fùmǔ zhù zài Hénèi.|Meine Eltern wohnen in Hanoi.`},
@@ -243,7 +337,25 @@ Bị ốm|sick|生病|shēngbìng|krank
 Đau đầu|headache|头疼|tóuténg|die Kopfschmerzen
 Sốt|fever|发烧|fāshāo|das Fieber
 Cảm cúm|a cold|感冒|gǎnmào|die Erkältung
-Khỏe mạnh|healthy|健康|jiànkāng|gesund`,p:`Tôi bị đau đầu.|I have a headache.|我头疼。|wǒ tóuténg.|Ich habe Kopfschmerzen.
+Khỏe mạnh|healthy|健康|jiànkāng|gesund
+Tóc|hair|头发|tóufa|das Haar
+Mặt|face|脸|liǎn|das Gesicht
+Cổ|neck|脖子|bózi|der Hals
+Vai|shoulder|肩膀|jiānbǎng|die Schulter
+Lưng|back|背|bèi|der Rücken
+Ngón tay|finger|手指|shǒuzhǐ|der Finger
+Đầu gối|knee|膝盖|xīgài|das Knie
+Da|skin|皮肤|pífū|die Haut
+Máu|blood|血|xiě|das Blut
+Ho|cough|咳嗽|késou|der Husten
+Đau họng|sore throat|嗓子疼|sǎngzi téng|die Halsschmerzen
+Dị ứng|allergy|过敏|guòmǐn|die Allergie
+Bị thương|injured|受伤|shòushāng|verletzt
+Xe cứu thương|ambulance|救护车|jiùhùchē|der Krankenwagen
+Nha sĩ|dentist|牙医|yáyī|der Zahnarzt
+Đơn thuốc|prescription|处方|chǔfāng|das Rezept
+Nghỉ ngơi|to rest|休息|xiūxi|sich ausruhen
+Đau (nhức)|to hurt|疼|téng|wehtun`,p:`Tôi bị đau đầu.|I have a headache.|我头疼。|wǒ tóuténg.|Ich habe Kopfschmerzen.
 Tôi cần gặp bác sĩ.|I need to see a doctor.|我需要看医生。|wǒ xūyào kàn yīshēng.|Ich muss zum Arzt.
 Bạn đau ở đâu?|Where does it hurt?|你哪里不舒服？|nǐ nǎlǐ bù shūfu?|Wo tut es weh?
 Mỗi ngày uống thuốc hai lần.|Take the medicine twice a day.|每天吃两次药。|měitiān chī liǎng cì yào.|Nehmen Sie das Medikament zweimal täglich.`},
@@ -270,7 +382,31 @@ Ngon|delicious|好吃|hǎochī|lecker
 Đói|hungry|饿|è|hungrig
 Nhà hàng|restaurant|餐厅|cāntīng|das Restaurant
 Thực đơn|menu|菜单|càidān|die Speisekarte
-Tính tiền (nhà hàng)|the bill|买单|mǎidān|die Rechnung`,p:`Cho tôi xem thực đơn.|Can I see the menu, please?|请给我看一下菜单。|qǐng gěi wǒ kàn yíxià càidān.|Die Speisekarte, bitte.
+Tính tiền (nhà hàng)|the bill|买单|mǎidān|die Rechnung
+Thịt bò|beef|牛肉|niúròu|das Rindfleisch
+Thịt lợn|pork|猪肉|zhūròu|das Schweinefleisch
+Tôm|shrimp|虾|xiā|die Garnele
+Đậu phụ|tofu|豆腐|dòufu|der Tofu
+Canh / súp|soup|汤|tāng|die Suppe
+Chuối|banana|香蕉|xiāngjiāo|die Banane
+Quả cam|orange (fruit)|橙子|chéngzi|die Orange
+Dưa hấu|watermelon|西瓜|xīguā|die Wassermelone
+Nước ép|juice|果汁|guǒzhī|der Saft
+Rượu vang|wine|葡萄酒|pútáojiǔ|der Wein
+Bánh ngọt|cake|蛋糕|dàngāo|der Kuchen
+Kem|ice cream|冰淇淋|bīngqílín|das Eis
+Bữa sáng|breakfast|早饭|zǎofàn|das Frühstück
+Bữa trưa|lunch|午饭|wǔfàn|das Mittagessen
+Bữa tối|dinner|晚饭|wǎnfàn|das Abendessen
+Cay|spicy|辣|là|scharf
+Ngọt|sweet|甜|tián|süß
+Chua|sour|酸|suān|sauer
+Đũa|chopsticks|筷子|kuàizi|die Stäbchen
+Thìa|spoon|勺子|sháozi|der Löffel
+Dao|knife|刀|dāo|das Messer
+Đĩa|plate|盘子|pánzi|der Teller
+Cốc / ly|glass|杯子|bēizi|das Glas
+Khát|thirsty|渴|kě|durstig`,p:`Cho tôi xem thực đơn.|Can I see the menu, please?|请给我看一下菜单。|qǐng gěi wǒ kàn yíxià càidān.|Die Speisekarte, bitte.
 Tôi muốn gọi một ly cà phê.|I'd like a coffee.|我要一杯咖啡。|wǒ yào yì bēi kāfēi.|Ich hätte gern einen Kaffee.
 Tính tiền giúp tôi.|The bill, please.|服务员，买单。|fúwùyuán, mǎidān.|Die Rechnung, bitte.
 Món này rất ngon.|This is delicious.|这个很好吃。|zhège hěn hǎochī.|Das ist sehr lecker.
@@ -290,7 +426,24 @@ Ghế|chair|椅子|yǐzi|der Stuhl
 Ghế sofa|sofa|沙发|shāfā|das Sofa
 Tủ lạnh|fridge|冰箱|bīngxiāng|der Kühlschrank
 Đèn|lamp|灯|dēng|die Lampe
-Chìa khóa|key|钥匙|yàoshi|der Schlüssel`,p:`Nhà vệ sinh ở đâu?|Where is the toilet?|厕所在哪里？|cèsuǒ zài nǎlǐ?|Wo ist die Toilette?
+Chìa khóa|key|钥匙|yàoshi|der Schlüssel
+Phòng khách|living room|客厅|kètīng|das Wohnzimmer
+Ban công|balcony|阳台|yángtái|der Balkon
+Cầu thang|stairs|楼梯|lóutī|die Treppe
+Thang máy|lift|电梯|diàntī|der Aufzug
+Tường|wall|墙|qiáng|die Wand
+Sàn nhà|floor|地板|dìbǎn|der Boden
+Tủ quần áo|wardrobe|衣柜|yīguì|der Kleiderschrank
+Gương|mirror|镜子|jìngzi|der Spiegel
+Gối|pillow|枕头|zhěntou|das Kissen
+Chăn|blanket|被子|bèizi|die Decke
+Máy giặt|washing machine|洗衣机|xǐyījī|die Waschmaschine
+Điều hòa|air conditioner|空调|kōngtiáo|die Klimaanlage
+Tivi|television|电视|diànshì|der Fernseher
+Vòi sen|shower|淋浴|línyù|die Dusche
+Tiền thuê nhà|rent|房租|fángzū|die Miete
+Dọn dẹp|to tidy up|打扫|dǎsǎo|aufräumen
+Vườn|garden|花园|huāyuán|der Garten`,p:`Nhà vệ sinh ở đâu?|Where is the toilet?|厕所在哪里？|cèsuǒ zài nǎlǐ?|Wo ist die Toilette?
 Tôi sống ở một căn hộ nhỏ.|I live in a small apartment.|我住在一个小公寓。|wǒ zhù zài yí ge xiǎo gōngyù.|Ich wohne in einer kleinen Wohnung.
 Làm ơn đóng cửa sổ.|Please close the window.|请关窗户。|qǐng guān chuānghu.|Bitte mach das Fenster zu.
 Tôi quên chìa khóa rồi.|I forgot my keys.|我忘带钥匙了。|wǒ wàng dài yàoshi le.|Ich habe meinen Schlüssel vergessen.`},
@@ -311,7 +464,25 @@ Cỡ (size)|size|尺码|chǐmǎ|die Größe
 Siêu thị|supermarket|超市|chāoshì|der Supermarkt
 Giảm giá|discount|打折|dǎzhé|der Rabatt
 Mặc thử|to try on|试穿|shìchuān|anprobieren
-Bao nhiêu tiền?|How much is it?|多少钱？|duōshao qián?|Wie viel kostet das?`,p:`Cái này bao nhiêu tiền?|How much is this?|这个多少钱？|zhège duōshao qián?|Wie viel kostet das?
+Bao nhiêu tiền?|How much is it?|多少钱？|duōshao qián?|Wie viel kostet das?
+Áo phông|T-shirt|T恤|T xù|das T-Shirt
+Quần jean|jeans|牛仔裤|niúzǎikù|die Jeans
+Váy liền|dress|连衣裙|liányīqún|das Kleid
+Tất|socks|袜子|wàzi|die Socken
+Khăn quàng|scarf|围巾|wéijīn|der Schal
+Kính mắt|glasses|眼镜|yǎnjìng|die Brille
+Đồng hồ đeo tay|watch|手表|shǒubiǎo|die Armbanduhr
+Ví|wallet|钱包|qiánbāo|der Geldbeutel
+Thắt lưng|belt|腰带|yāodài|der Gürtel
+Trang sức|jewellery|首饰|shǒushi|der Schmuck
+Cửa hàng|shop|商店|shāngdiàn|das Geschäft
+Trung tâm thương mại|shopping mall|商场|shāngchǎng|das Einkaufszentrum
+Quầy thu ngân|checkout|收银台|shōuyíntái|die Kasse
+Đổi hàng|to exchange (goods)|换货|huàn huò|umtauschen
+Trả hàng|to return (goods)|退货|tuì huò|zurückgeben
+Đi mua sắm|to go shopping|购物|gòuwù|einkaufen
+Vừa vặn|to fit|合适|héshì|passen
+Đang mở cửa|open (shop)|营业|yíngyè|geöffnet`,p:`Cái này bao nhiêu tiền?|How much is this?|这个多少钱？|zhège duōshao qián?|Wie viel kostet das?
 Rẻ hơn một chút được không?|Can you make it cheaper?|能便宜一点吗？|néng piányi yìdiǎn ma?|Geht es etwas billiger?
 Tôi có thể mặc thử không?|Can I try it on?|我可以试穿吗？|wǒ kěyǐ shìchuān ma?|Kann ich das anprobieren?
 Có cỡ lớn hơn không?|Do you have a bigger size?|有大一点的吗？|yǒu dà yìdiǎn de ma?|Haben Sie das eine Nummer größer?
@@ -332,7 +503,24 @@ Hình tròn|circle|圆形|yuánxíng|der Kreis
 Hình vuông|square|正方形|zhèngfāngxíng|das Quadrat
 Hình tam giác|triangle|三角形|sānjiǎoxíng|das Dreieck
 To|big|大|dà|groß
-Nhỏ|small|小|xiǎo|klein`,p:`Bạn thích màu gì?|What colour do you like?|你喜欢什么颜色？|nǐ xǐhuan shénme yánsè?|Welche Farbe magst du?
+Nhỏ|small|小|xiǎo|klein
+Vàng kim|gold|金色|jīnsè|golden
+Bạc|silver|银色|yínsè|silbern
+Đậm (màu)|dark (colour)|深色|shēnsè|dunkel
+Nhạt (màu)|light (colour)|浅色|qiǎnsè|hell
+Sặc sỡ|colourful|五颜六色|wǔ yán liù sè|bunt
+Hình chữ nhật|rectangle|长方形|chángfāngxíng|das Rechteck
+Hình cầu|sphere|球形|qiúxíng|die Kugel
+Đường thẳng|straight line|直线|zhíxiàn|die Gerade
+Dấu chấm|dot|点|diǎn|der Punkt
+Hình trái tim|heart shape|心形|xīnxíng|die Herzform
+Hình ngôi sao|star shape|星形|xīngxíng|die Sternform
+Dày|thick|厚|hòu|dick
+Mỏng|thin|薄|báo|dünn
+Rộng|wide|宽|kuān|breit
+Hẹp|narrow|窄|zhǎi|eng
+Tròn|round|圆|yuán|rund
+Nhọn|pointed|尖|jiān|spitz`,p:`Bạn thích màu gì?|What colour do you like?|你喜欢什么颜色？|nǐ xǐhuan shénme yánsè?|Welche Farbe magst du?
 Tôi thích màu xanh dương.|I like blue.|我喜欢蓝色。|wǒ xǐhuan lánsè.|Ich mag Blau.
 Có màu khác không?|Do you have other colours?|有别的颜色吗？|yǒu bié de yánsè ma?|Gibt es das in anderen Farben?`},
 {id:'weather',n:'Thời tiết & mùa',g:'雨',w:`Thời tiết|weather|天气|tiānqì|das Wetter
@@ -350,7 +538,23 @@ Mùa xuân|spring|春天|chūntiān|der Frühling
 Mùa hè|summer|夏天|xiàtiān|der Sommer
 Mùa thu|autumn|秋天|qiūtiān|der Herbst
 Mùa đông|winter|冬天|dōngtiān|der Winter
-Ô (dù)|umbrella|雨伞|yǔsǎn|der Regenschirm`,p:`Hôm nay thời tiết thế nào?|What's the weather like today?|今天天气怎么样？|jīntiān tiānqì zěnmeyàng?|Wie ist das Wetter heute?
+Ô (dù)|umbrella|雨伞|yǔsǎn|der Regenschirm
+Sương mù|fog|雾|wù|der Nebel
+Sấm|thunder|雷|léi|der Donner
+Chớp|lightning|闪电|shǎndiàn|der Blitz
+Trời nắng|sunny|晴天|qíngtiān|sonnig
+Nhiều mây|cloudy|多云|duōyún|bewölkt
+Ẩm ướt|humid|潮湿|cháoshī|feucht
+Khô hanh|dry|干燥|gānzào|trocken
+Mát mẻ|cool|凉快|liángkuai|kühl
+Cầu vồng|rainbow|彩虹|cǎihóng|der Regenbogen
+Bão nhiệt đới|typhoon|台风|táifēng|der Taifun
+Lũ lụt|flood|洪水|hóngshuǐ|das Hochwasser
+Băng (đá)|ice|冰|bīng|das Eis
+Dự báo thời tiết|weather forecast|天气预报|tiānqì yùbào|die Wettervorhersage
+Độ C|degree Celsius|摄氏度|shèshìdù|Grad Celsius
+Khí hậu|climate|气候|qìhòu|das Klima
+Mùa mưa|rainy season|雨季|yǔjì|die Regenzeit`,p:`Hôm nay thời tiết thế nào?|What's the weather like today?|今天天气怎么样？|jīntiān tiānqì zěnmeyàng?|Wie ist das Wetter heute?
 Trời đang mưa.|It's raining.|下雨了。|xià yǔ le.|Es regnet.
 Hôm nay nóng quá.|It's so hot today.|今天太热了。|jīntiān tài rè le.|Heute ist es sehr heiß.
 Mai có thể có tuyết.|It might snow tomorrow.|明天可能下雪。|míngtiān kěnéng xià xuě.|Morgen schneit es vielleicht.`},
@@ -370,7 +574,24 @@ Con thỏ|rabbit|兔子|tùzi|das Kaninchen
 Con gấu|bear|熊|xióng|der Bär
 Con gấu trúc|panda|熊猫|xióngmāo|der Panda
 Con rắn|snake|蛇|shé|die Schlange
-Con chuột|mouse|老鼠|lǎoshǔ|die Maus`,p:`Bạn có nuôi thú cưng không?|Do you have a pet?|你养宠物吗？|nǐ yǎng chǒngwù ma?|Hast du ein Haustier?
+Con chuột|mouse|老鼠|lǎoshǔ|die Maus
+Cá heo|dolphin|海豚|hǎitún|der Delfin
+Cá mập|shark|鲨鱼|shāyú|der Hai
+Cá voi|whale|鲸鱼|jīngyú|der Wal
+Sư tử|lion|狮子|shīzi|der Löwe
+Chó sói|wolf|狼|láng|der Wolf
+Con cáo|fox|狐狸|húli|der Fuchs
+Hươu cao cổ|giraffe|长颈鹿|chángjǐnglù|die Giraffe
+Con rùa|turtle|乌龟|wūguī|die Schildkröte
+Con ếch|frog|青蛙|qīngwā|der Frosch
+Con bướm|butterfly|蝴蝶|húdié|der Schmetterling
+Con ong|bee|蜜蜂|mìfēng|die Biene
+Con muỗi|mosquito|蚊子|wénzi|die Mücke
+Con kiến|ant|蚂蚁|mǎyǐ|die Ameise
+Con dê|goat|山羊|shānyáng|die Ziege
+Con rồng|dragon|龙|lóng|der Drache
+Thú cưng|pet|宠物|chǒngwù|das Haustier
+Vườn thú|zoo|动物园|dòngwùyuán|der Zoo`,p:`Bạn có nuôi thú cưng không?|Do you have a pet?|你养宠物吗？|nǐ yǎng chǒngwù ma?|Hast du ein Haustier?
 Tôi nuôi một con mèo.|I have a cat.|我养了一只猫。|wǒ yǎng le yì zhī māo.|Ich habe eine Katze.
 Gấu trúc rất dễ thương.|Pandas are very cute.|熊猫很可爱。|xióngmāo hěn kě'ài.|Pandas sind sehr süß.`},
 {id:'nature',n:'Thiên nhiên',g:'山',w:`Núi|mountain|山|shān|der Berg
@@ -388,7 +609,23 @@ Cỏ|grass|草|cǎo|das Gras
 Bầu trời|sky|天空|tiānkōng|der Himmel
 Mặt trăng|moon|月亮|yuèliang|der Mond
 Ngôi sao|star|星星|xīngxing|der Stern
-Đất|earth / soil|土地|tǔdì|die Erde`,p:`Phong cảnh ở đây rất đẹp.|The scenery here is beautiful.|这里的风景很美。|zhèlǐ de fēngjǐng hěn měi.|Die Landschaft hier ist wunderschön.
+Đất|earth / soil|土地|tǔdì|die Erde
+Thác nước|waterfall|瀑布|pùbù|der Wasserfall
+Sa mạc|desert|沙漠|shāmò|die Wüste
+Hang động|cave|山洞|shāndòng|die Höhle
+Thung lũng|valley|山谷|shāngǔ|das Tal
+Núi lửa|volcano|火山|huǒshān|der Vulkan
+Đại dương|ocean|海洋|hǎiyáng|der Ozean
+Cát|sand|沙子|shāzi|der Sand
+Lửa|fire|火|huǒ|das Feuer
+Không khí|air|空气|kōngqì|die Luft
+Môi trường|environment|环境|huánjìng|die Umwelt
+Ô nhiễm|pollution|污染|wūrǎn|die Verschmutzung
+Phong cảnh|scenery|风景|fēngjǐng|die Landschaft
+Đồng cỏ|meadow|草地|cǎodì|die Wiese
+Nông thôn|countryside|农村|nóngcūn|das Land
+Trái Đất|planet Earth|地球|dìqiú|der Planet Erde
+Thực vật|plant|植物|zhíwù|die Pflanze`,p:`Phong cảnh ở đây rất đẹp.|The scenery here is beautiful.|这里的风景很美。|zhèlǐ de fēngjǐng hěn měi.|Die Landschaft hier ist wunderschön.
 Cuối tuần chúng ta đi biển nhé.|Let's go to the beach this weekend.|周末我们去海边吧。|zhōumò wǒmen qù hǎibiān ba.|Lass uns am Wochenende ans Meer fahren.
 Hôm nay trời rất trong.|The sky is very clear today.|今天天空很晴朗。|jīntiān tiānkōng hěn qínglǎng.|Heute ist der Himmel ganz klar.`},
 {id:'travel',n:'Du lịch & giao thông',g:'行',w:`Du lịch|travel / trip|旅行|lǚxíng|die Reise
@@ -409,7 +646,26 @@ Bản đồ|map|地图|dìtú|die Landkarte
 Đặt chỗ|reservation|预订|yùdìng|die Reservierung
 Rẽ trái|turn left|左转|zuǒ zhuǎn|links abbiegen
 Rẽ phải|turn right|右转|yòu zhuǎn|rechts abbiegen
-Đi thẳng|go straight|直走|zhí zǒu|geradeaus gehen`,p:`Ga tàu ở đâu?|Where is the train station?|火车站在哪里？|huǒchēzhàn zài nǎlǐ?|Wo ist der Bahnhof?
+Đi thẳng|go straight|直走|zhí zǒu|geradeaus gehen
+Tàu điện ngầm|subway|地铁|dìtiě|die U-Bahn
+Tàu thủy|ship|船|chuán|das Schiff
+Xe máy|motorbike|摩托车|mótuōchē|das Motorrad
+Chuyến bay|flight|航班|hángbān|der Flug
+Cất cánh|to take off|起飞|qǐfēi|abfliegen
+Hạ cánh|to land|降落|jiàngluò|landen
+Khởi hành|departure|出发|chūfā|die Abfahrt
+Đến nơi|arrival|到达|dàodá|die Ankunft
+Khứ hồi|round trip|往返|wǎngfǎn|hin und zurück
+Một chiều|one way|单程|dānchéng|einfache Fahrt
+Lỡ (chuyến)|to miss (a train)|错过|cuòguò|verpassen
+Điểm tham quan|tourist attraction|景点|jǐngdiǎn|die Sehenswürdigkeit
+Khách du lịch|tourist|游客|yóukè|der Tourist
+Hướng dẫn viên|tour guide|导游|dǎoyóu|der Reiseleiter
+Nước ngoài|abroad|外国|wàiguó|das Ausland
+Trạm xăng|petrol station|加油站|jiāyóuzhàn|die Tankstelle
+Kẹt xe|traffic jam|堵车|dǔchē|der Stau
+Đỗ xe|to park|停车|tíngchē|parken
+Đi bộ|to walk|走路|zǒulù|zu Fuß gehen`,p:`Ga tàu ở đâu?|Where is the train station?|火车站在哪里？|huǒchēzhàn zài nǎlǐ?|Wo ist der Bahnhof?
 Tôi muốn mua một vé đi Bắc Kinh.|I'd like a ticket to Beijing.|我想买一张去北京的票。|wǒ xiǎng mǎi yì zhāng qù Běijīng de piào.|Ich möchte eine Fahrkarte nach Peking.
 Tôi đã đặt phòng.|I have a reservation.|我预订了房间。|wǒ yùdìng le fángjiān.|Ich habe ein Zimmer reserviert.
 Chuyến bay cất cánh lúc mấy giờ?|What time does the flight leave?|航班几点起飞？|hángbān jǐ diǎn qǐfēi?|Wann fliegt der Flug ab?
@@ -429,7 +685,24 @@ Bảo tàng|museum|博物馆|bówùguǎn|das Museum
 Rạp chiếu phim|cinema|电影院|diànyǐngyuàn|das Kino
 Quán cà phê|café|咖啡馆|kāfēiguǎn|das Café
 Cảnh sát|police|警察|jǐngchá|die Polizei
-Nhà thờ|church|教堂|jiàotáng|die Kirche`,p:`Gần đây có ngân hàng không?|Is there a bank nearby?|附近有银行吗？|fùjìn yǒu yínháng ma?|Gibt es hier in der Nähe eine Bank?
+Nhà thờ|church|教堂|jiàotáng|die Kirche
+Trung tâm thành phố|city centre|市中心|shì zhōngxīn|die Innenstadt
+Quảng trường|square (place)|广场|guǎngchǎng|der Platz
+Tòa nhà|building|大楼|dàlóu|das Gebäude
+Ngõ / hẻm|alley|胡同|hútòng|die Gasse
+Vỉa hè|pavement|人行道|rénxíngdào|der Bürgersteig
+Đèn giao thông|traffic light|红绿灯|hónglǜdēng|die Ampel
+Bến xe buýt|bus stop|公交车站|gōngjiāo chēzhàn|die Haltestelle
+Bãi đỗ xe|car park|停车场|tíngchēchǎng|der Parkplatz
+Khu phố|neighbourhood|社区|shèqū|das Viertel
+Nhà máy|factory|工厂|gōngchǎng|die Fabrik
+Sân vận động|stadium|体育场|tǐyùchǎng|das Stadion
+Phòng gym|gym|健身房|jiànshēnfáng|das Fitnessstudio
+Tiệm cắt tóc|hairdresser|理发店|lǐfàdiàn|der Friseur
+Đại sứ quán|embassy|大使馆|dàshǐguǎn|die Botschaft
+Cứu hỏa|fire brigade|消防队|xiāofángduì|die Feuerwehr
+Chùa|temple|寺庙|sìmiào|der Tempel
+Địa chỉ|address|地址|dìzhǐ|die Adresse`,p:`Gần đây có ngân hàng không?|Is there a bank nearby?|附近有银行吗？|fùjìn yǒu yínháng ma?|Gibt es hier in der Nähe eine Bank?
 Đi bộ mất khoảng mười phút.|It's about ten minutes on foot.|走路大概十分钟。|zǒulù dàgài shí fēnzhōng.|Zu Fuß sind es etwa zehn Minuten.
 Tôi bị lạc đường.|I'm lost.|我迷路了。|wǒ mílù le.|Ich habe mich verlaufen.
 Làm ơn chỉ đường cho tôi.|Could you show me the way?|请给我指一下路。|qǐng gěi wǒ zhǐ yíxià lù.|Können Sie mir den Weg zeigen?`},
@@ -450,7 +723,26 @@ Dự án|project|项目|xiàngmù|das Projekt
 Tài liệu|document|文件|wénjiàn|das Dokument
 Máy tính|computer|电脑|diànnǎo|der Computer
 Phỏng vấn|job interview|面试|miànshì|das Vorstellungsgespräch
-Nghỉ phép|vacation / leave|休假|xiūjià|der Urlaub`,p:`Tôi làm việc ở một công ty.|I work at a company.|我在一家公司工作。|wǒ zài yì jiā gōngsī gōngzuò.|Ich arbeite bei einer Firma.
+Nghỉ phép|vacation / leave|休假|xiūjià|der Urlaub
+Nhân viên|employee|员工|yuángōng|der Mitarbeiter
+Quản lý|manager|经理|jīnglǐ|der Manager
+Phòng ban|department|部门|bùmén|die Abteilung
+Tuyển dụng|to recruit|招聘|zhāopìn|einstellen
+Thăng chức|promotion|升职|shēngzhí|die Beförderung
+Nghỉ việc|to resign|辞职|cízhí|kündigen
+Làm thêm giờ|overtime|加班|jiābān|die Überstunden
+Đi công tác|business trip|出差|chūchāi|die Geschäftsreise
+Danh thiếp|business card|名片|míngpiàn|die Visitenkarte
+Máy in|printer|打印机|dǎyìnjī|der Drucker
+Ký tên|to sign|签字|qiānzì|unterschreiben
+Đàm phán|to negotiate|谈判|tánpàn|verhandeln
+Doanh thu|revenue|营业额|yíngyè'é|der Umsatz
+Lợi nhuận|profit|利润|lìrùn|der Gewinn
+Chi phí|cost|成本|chéngběn|die Kosten
+Mục tiêu|goal / target|目标|mùbiāo|das Ziel
+Kinh nghiệm|experience|经验|jīngyàn|die Erfahrung
+Sơ yếu lý lịch|CV / résumé|简历|jiǎnlì|der Lebenslauf
+Đào tạo|training|培训|péixùn|die Schulung`,p:`Tôi làm việc ở một công ty.|I work at a company.|我在一家公司工作。|wǒ zài yì jiā gōngsī gōngzuò.|Ich arbeite bei einer Firma.
 Cuộc họp bắt đầu lúc 9 giờ.|The meeting starts at nine.|会议九点开始。|huìyì jiǔ diǎn kāishǐ.|Die Besprechung beginnt um neun Uhr.
 Tôi sẽ gửi email cho bạn.|I'll send you an email.|我会给你发邮件。|wǒ huì gěi nǐ fā yóujiàn.|Ich schicke dir eine E-Mail.
 Bạn có thể giúp tôi không?|Could you help me?|你能帮我一下吗？|nǐ néng bāng wǒ yíxià ma?|Kannst du mir helfen?
@@ -476,7 +768,32 @@ Hải quan|customs|海关|hǎiguān|der Zoll
 Giấy phép|licence|许可证|xǔkězhèng|die Genehmigung
 Theo dõi đơn|to follow up|跟进|gēnjìn|nachfassen
 Giao hàng từng đợt|call-off delivery|分批交货|fēnpī jiāohuò|der Abruf
-So sánh giá|price comparison|比价|bǐjià|der Preisvergleich`,p:`Vui lòng gửi báo giá cho chúng tôi.|Please send us a quotation.|请给我们报价。|qǐng gěi wǒmen bàojià.|Bitte senden Sie uns ein Angebot.
+So sánh giá|price comparison|比价|bǐjià|der Preisvergleich
+Yêu cầu mua hàng (PR)|purchase requisition|请购单|qǐnggòudān|die Bedarfsanforderung
+Yêu cầu báo giá (RFQ)|request for quotation|询价|xúnjià|die Angebotsanfrage
+Đặt hàng|to place an order|下单|xià dān|bestellen
+Xác nhận đơn hàng|order confirmation|订单确认|dìngdān quèrèn|die Auftragsbestätigung
+Tổng giá|total price|总价|zǒngjià|der Gesamtpreis
+Chiết khấu|discount (rebate)|折扣|zhékòu|der Preisnachlass
+Số lượng đặt tối thiểu (MOQ)|minimum order quantity|最小起订量|zuìxiǎo qǐdìngliàng|die Mindestbestellmenge
+Điều khoản thanh toán|payment terms|付款条件|fùkuǎn tiáojiàn|die Zahlungsbedingungen
+Tạm ứng / đặt cọc|advance payment|预付款|yùfùkuǎn|die Anzahlung
+Vận chuyển|shipping|运输|yùnshū|der Versand
+Vận đơn|bill of lading|提单|tídān|das Konnossement
+Kho hàng|warehouse|仓库|cāngkù|das Lager
+Nhận hàng|goods receipt|收货|shōuhuò|der Wareneingang
+Kiểm tra chất lượng|quality inspection|质量检验|zhìliàng jiǎnyàn|die Qualitätsprüfung
+Hàng lỗi|defective goods|次品|cìpǐn|die fehlerhafte Ware
+Bảo hành|warranty|保修|bǎoxiū|die Garantie
+Hàng mẫu|sample|样品|yàngpǐn|das Muster
+Mã hàng|item code|物料编码|wùliào biānmǎ|die Artikelnummer
+Thông số kỹ thuật|specification|规格|guīgé|die Spezifikation
+Tiền chất (hóa chất)|precursor chemical|易制毒化学品|yìzhìdú huàxuépǐn|der Drogenausgangsstoff
+Xuất xứ|country of origin|原产地|yuánchǎndì|das Ursprungsland
+Đóng gói|packaging|包装|bāozhuāng|die Verpackung
+Cước vận chuyển|freight cost|运费|yùnfèi|die Frachtkosten
+Ngày dự kiến đến (ETA)|estimated time of arrival|预计到达时间|yùjì dàodá shíjiān|die voraussichtliche Ankunft
+Hối thúc giao hàng|to expedite|催货|cuī huò|beschleunigen`,p:`Vui lòng gửi báo giá cho chúng tôi.|Please send us a quotation.|请给我们报价。|qǐng gěi wǒmen bàojià.|Bitte senden Sie uns ein Angebot.
 Khi nào hàng được giao?|When will the goods be delivered?|货什么时候能到？|huò shénme shíhou néng dào?|Wann wird die Ware geliefert?
 Vui lòng xác nhận ngày giao hàng.|Please confirm the delivery date.|请确认交货日期。|qǐng quèrèn jiāohuò rìqī.|Bitte bestätigen Sie den Liefertermin.
 Đơn hàng này bị chậm.|This order is delayed.|这个订单延迟了。|zhège dìngdān yánchí le.|Diese Bestellung ist verspätet.
@@ -499,7 +816,25 @@ Ngữ pháp|grammar|语法|yǔfǎ|die Grammatik
 Ngôn ngữ|language|语言|yǔyán|die Sprache
 Đại học|university|大学|dàxué|die Universität
 Hiểu|to understand|懂|dǒng|verstehen
-Ghi nhớ|to remember|记住|jìzhu|sich merken`,p:`Từ này nghĩa là gì?|What does this word mean?|这个词是什么意思？|zhège cí shì shénme yìsi?|Was bedeutet dieses Wort?
+Ghi nhớ|to remember|记住|jìzhu|sich merken
+Bảng đen|blackboard|黑板|hēibǎn|die Tafel
+Bút chì|pencil|铅笔|qiānbǐ|der Bleistift
+Cục tẩy|eraser|橡皮|xiàngpí|der Radiergummi
+Từ điển|dictionary|词典|cídiǎn|das Wörterbuch
+Bài học|lesson|课|kè|die Lektion
+Môn học|subject|科目|kēmù|das Fach
+Toán|mathematics|数学|shùxué|die Mathematik
+Lịch sử|history|历史|lìshǐ|die Geschichte
+Điểm số|grade / mark|成绩|chéngjì|die Note
+Bằng cấp|degree|学位|xuéwèi|der Abschluss
+Học bổng|scholarship|奖学金|jiǎngxuéjīn|das Stipendium
+Luyện tập|to practise|练习|liànxí|üben
+Dịch|to translate|翻译|fānyì|übersetzen
+Giải thích|to explain|解释|jiěshì|erklären
+Ôn bài|to revise|复习|fùxí|wiederholen
+Phát âm|pronunciation|发音|fāyīn|die Aussprache
+Câu (văn)|sentence|句子|jùzi|der Satz
+Quên|to forget|忘记|wàngjì|vergessen`,p:`Từ này nghĩa là gì?|What does this word mean?|这个词是什么意思？|zhège cí shì shénme yìsi?|Was bedeutet dieses Wort?
 Tôi đang học tiếng Trung.|I'm learning Chinese.|我在学中文。|wǒ zài xué Zhōngwén.|Ich lerne Chinesisch.
 Bạn nói chậm lại được không?|Could you speak more slowly?|你能说慢一点吗？|nǐ néng shuō màn yìdiǎn ma?|Kannst du bitte langsamer sprechen?
 Cái này tiếng Đức nói thế nào?|How do you say this in German?|这个用德语怎么说？|zhège yòng Déyǔ zěnme shuō?|Wie sagt man das auf Deutsch?`},
@@ -519,7 +854,24 @@ Chăm chỉ|hard-working|努力|nǔlì|fleißig
 Lười|lazy|懒|lǎn|faul
 Hài hước|funny|幽默|yōumò|lustig
 Kiên nhẫn|patient|耐心|nàixīn|geduldig
-Nhút nhát|shy|害羞|hàixiū|schüchtern`,p:`Hôm nay tôi rất vui.|I'm very happy today.|我今天很高兴。|wǒ jīntiān hěn gāoxìng.|Ich bin heute sehr glücklich.
+Nhút nhát|shy|害羞|hàixiū|schüchtern
+Phấn khích|excited|兴奋|xīngfèn|aufgeregt
+Bình tĩnh|calm|冷静|lěngjìng|ruhig
+Căng thẳng|stressed|紧张|jǐnzhāng|gestresst
+Cô đơn|lonely|孤独|gūdú|einsam
+Tự hào|proud|骄傲|jiāo'ào|stolz
+Ngại ngùng (xấu hổ)|embarrassed|尴尬|gāngà|verlegen
+Thất vọng|disappointed|失望|shīwàng|enttäuscht
+Hài lòng|satisfied|满意|mǎnyì|zufrieden
+Ghen tị|jealous|嫉妒|jìdù|eifersüchtig
+Tự tin|confident|自信|zìxìn|selbstbewusst
+Thành thật|honest|诚实|chéngshí|ehrlich
+Lịch sự|polite|礼貌|lǐmào|höflich
+Nghiêm túc|serious|认真|rènzhēn|ernsthaft
+Dễ thương|cute|可爱|kě'ài|süß
+Nhiệt tình|enthusiastic|热情|rèqíng|begeistert
+Ghét|to hate|讨厌|tǎoyàn|hassen
+Cảm thấy|to feel|觉得|juéde|fühlen`,p:`Hôm nay tôi rất vui.|I'm very happy today.|我今天很高兴。|wǒ jīntiān hěn gāoxìng.|Ich bin heute sehr glücklich.
 Bạn sao vậy?|What's wrong?|你怎么了？|nǐ zěnme le?|Was ist los?
 Đừng lo.|Don't worry.|别担心。|bié dānxīn.|Mach dir keine Sorgen.
 Tôi hơi mệt.|I'm a bit tired.|我有点儿累。|wǒ yǒudiǎnr lèi.|Ich bin ein bisschen müde.`},
@@ -538,7 +890,25 @@ Chụp ảnh|photography|摄影|shèyǐng|die Fotografie
 Nấu ăn|to cook|做饭|zuòfàn|kochen
 Trò chơi|game|游戏|yóuxì|das Spiel
 Leo núi|hiking|爬山|páshān|wandern
-Yoga|yoga|瑜伽|yújiā|das Yoga`,p:`Bạn có sở thích gì?|What are your hobbies?|你有什么爱好？|nǐ yǒu shénme àihào?|Was sind deine Hobbys?
+Yoga|yoga|瑜伽|yújiā|das Yoga
+Bóng rổ|basketball|篮球|lánqiú|der Basketball
+Cầu lông|badminton|羽毛球|yǔmáoqiú|das Badminton
+Bóng bàn|table tennis|乒乓球|pīngpāngqiú|das Tischtennis
+Quần vợt|tennis|网球|wǎngqiú|das Tennis
+Đạp xe|cycling|骑自行车|qí zìxíngchē|Rad fahren
+Câu cá|fishing|钓鱼|diàoyú|angeln
+Cắm trại|camping|露营|lùyíng|zelten
+Chơi piano|to play the piano|弹钢琴|tán gāngqín|Klavier spielen
+Đàn ghi-ta|guitar|吉他|jítā|die Gitarre
+Cờ vua|chess|国际象棋|guójì xiàngqí|das Schach
+Làm vườn|gardening|园艺|yuányì|die Gartenarbeit
+Buổi hòa nhạc|concert|音乐会|yīnyuèhuì|das Konzert
+Tiểu thuyết|novel|小说|xiǎoshuō|der Roman
+Đội|team|队|duì|die Mannschaft
+Trận đấu|match|比赛|bǐsài|der Wettkampf
+Thắng|to win|赢|yíng|gewinnen
+Thua|to lose (a game)|输|shū|verlieren
+Tập thể dục|to exercise|锻炼|duànliàn|trainieren`,p:`Bạn có sở thích gì?|What are your hobbies?|你有什么爱好？|nǐ yǒu shénme àihào?|Was sind deine Hobbys?
 Tôi thích nghe nhạc.|I like listening to music.|我喜欢听音乐。|wǒ xǐhuan tīng yīnyuè.|Ich höre gern Musik.
 Cuối tuần bạn thường làm gì?|What do you usually do at weekends?|你周末一般做什么？|nǐ zhōumò yìbān zuò shénme?|Was machst du normalerweise am Wochenende?
 Chúng ta đi xem phim nhé?|Shall we go to the cinema?|我们去看电影吧？|wǒmen qù kàn diànyǐng ba?|Wollen wir ins Kino gehen?`},
@@ -558,7 +928,26 @@ Trí tuệ nhân tạo|artificial intelligence|人工智能|réngōng zhìnéng|
 Tải xuống|to download|下载|xiàzài|herunterladen
 Sạc pin|to charge|充电|chōngdiàn|aufladen
 Tìm kiếm|to search|搜索|sōusuǒ|suchen
-Gọi điện|to phone|打电话|dǎ diànhuà|anrufen`,p:`Mật khẩu wifi là gì?|What's the Wi-Fi password?|无线网密码是什么？|wúxiànwǎng mìmǎ shì shénme?|Wie ist das WLAN-Passwort?
+Gọi điện|to phone|打电话|dǎ diànhuà|anrufen
+Máy tính xách tay|laptop|笔记本电脑|bǐjìběn diànnǎo|der Laptop
+Máy tính bảng|tablet|平板电脑|píngbǎn diànnǎo|das Tablet
+Chuột máy tính|computer mouse|鼠标|shǔbiāo|die Computermaus
+Tai nghe|headphones|耳机|ěrjī|die Kopfhörer
+Máy ảnh|camera|相机|xiàngjī|die Kamera
+Phần mềm|software|软件|ruǎnjiàn|die Software
+Tệp tin|file|文件|wénjiàn|die Datei
+Dữ liệu|data|数据|shùjù|die Daten
+Cập nhật|to update|更新|gēngxīn|aktualisieren
+Cài đặt|to install|安装|ānzhuāng|installieren
+Đăng nhập|to log in|登录|dēnglù|sich anmelden
+Đăng ký|to sign up|注册|zhùcè|sich registrieren
+Sao lưu|backup|备份|bèifèn|die Sicherung
+Lưu (tệp)|to save (a file)|保存|bǎocún|speichern
+Xóa|to delete|删除|shānchú|löschen
+Gửi đi|to send|发送|fāsòng|senden
+Pin|battery|电池|diànchí|der Akku
+Lập trình|programming|编程|biānchéng|das Programmieren
+Mã QR|QR code|二维码|èrwéimǎ|der QR-Code`,p:`Mật khẩu wifi là gì?|What's the Wi-Fi password?|无线网密码是什么？|wúxiànwǎng mìmǎ shì shénme?|Wie ist das WLAN-Passwort?
 Điện thoại tôi hết pin rồi.|My phone's battery is dead.|我的手机没电了。|wǒ de shǒujī méi diàn le.|Mein Handy-Akku ist leer.
 Tôi sẽ nhắn tin cho bạn.|I'll text you.|我给你发消息。|wǒ gěi nǐ fā xiāoxi.|Ich schreibe dir eine Nachricht.`},
 {id:'money',n:'Tiền & ngân hàng',g:'钱',w:`Tiền|money|钱|qián|das Geld
@@ -576,7 +965,24 @@ Ngân sách|budget|预算|yùsuàn|das Budget
 Tiết kiệm|to save money|省钱|shěng qián|sparen
 Tiêu tiền|to spend|花钱|huā qián|ausgeben
 Nợ|debt|债务|zhàiwù|die Schulden
-Biên lai|receipt|收据|shōujù|die Quittung`,p:`Tôi muốn đổi tiền.|I'd like to exchange money.|我想换钱。|wǒ xiǎng huàn qián.|Ich möchte Geld wechseln.
+Biên lai|receipt|收据|shōujù|die Quittung
+Ví điện tử|e-wallet|电子钱包|diànzǐ qiánbāo|die digitale Geldbörse
+Thanh toán qua điện thoại|mobile payment|手机支付|shǒujī zhīfù|das mobile Bezahlen
+Máy ATM|cash machine|取款机|qǔkuǎnjī|der Geldautomat
+Tiền thối lại|change|零钱|língqián|das Wechselgeld
+Phí|fee|费用|fèiyong|die Gebühr
+Khoản vay|loan|贷款|dàikuǎn|der Kredit
+Đầu tư|investment|投资|tóuzī|die Investition
+Cổ phiếu|share (stock)|股票|gǔpiào|die Aktie
+Bảo hiểm|insurance|保险|bǎoxiǎn|die Versicherung
+Thu nhập|income|收入|shōurù|das Einkommen
+Đô la Mỹ|US dollar|美元|měiyuán|der US-Dollar
+Đồng euro|euro|欧元|ōuyuán|der Euro
+Nhân dân tệ|renminbi (yuan)|人民币|rénmínbì|der Renminbi
+Đồng Việt Nam|Vietnamese dong|越南盾|yuènándùn|der Dong
+Giàu|rich|有钱|yǒu qián|reich
+Nghèo|poor|穷|qióng|arm
+Hoàn tiền|refund|退款|tuìkuǎn|die Rückerstattung`,p:`Tôi muốn đổi tiền.|I'd like to exchange money.|我想换钱。|wǒ xiǎng huàn qián.|Ich möchte Geld wechseln.
 Có thể trả bằng thẻ không?|Can I pay by card?|可以刷卡吗？|kěyǐ shuā kǎ ma?|Kann ich mit Karte bezahlen?
 Cho tôi xin biên lai.|Could I have a receipt?|请给我收据。|qǐng gěi wǒ shōujù.|Kann ich bitte eine Quittung haben?`},
 {id:'verb',n:'Động từ thường dùng',g:'做',w:`Là|to be|是|shì|sein
@@ -602,7 +1008,28 @@ Hỏi|to ask|问|wèn|fragen
 Bắt đầu|to begin|开始|kāishǐ|anfangen
 Kết thúc|to finish|结束|jiéshù|beenden
 Có thể|can|能|néng|können
-Phải|must|必须|bìxū|müssen`,p:`Tôi muốn đi ngủ.|I want to go to sleep.|我想睡觉。|wǒ xiǎng shuìjiào.|Ich will schlafen gehen.
+Phải|must|必须|bìxū|müssen
+Chạy|to run|跑|pǎo|laufen
+Ngồi|to sit|坐|zuò|sitzen
+Đứng|to stand|站|zhàn|stehen
+Sống (ở)|to live (somewhere)|住|zhù|wohnen
+Tìm|to look for|找|zhǎo|suchen
+Tìm thấy|to find|找到|zhǎodào|finden
+Dùng|to use|用|yòng|benutzen
+Cần|to need|需要|xūyào|brauchen
+Thử|to try|试|shì|versuchen
+Thay đổi|to change|改变|gǎibiàn|ändern
+Mang theo|to bring|带|dài|mitbringen
+Gửi (bưu phẩm)|to post (mail)|寄|jì|schicken
+Trả tiền|to pay|付|fù|bezahlen
+Dạy|to teach|教|jiāo|unterrichten
+Chơi|to play|玩|wán|spielen
+Trở về|to return|回|huí|zurückkehren
+Rời đi|to leave|离开|líkāi|verlassen
+Được gọi là|to be called|叫|jiào|heißen
+Hiểu lầm|to misunderstand|误会|wùhuì|missverstehen
+Quyết định|to decide|决定|juédìng|entscheiden
+Tin tưởng|to believe|相信|xiāngxìn|glauben`,p:`Tôi muốn đi ngủ.|I want to go to sleep.|我想睡觉。|wǒ xiǎng shuìjiào.|Ich will schlafen gehen.
 Bạn có nói được tiếng Anh không?|Can you speak English?|你会说英语吗？|nǐ huì shuō Yīngyǔ ma?|Kannst du Englisch sprechen?
 Chờ tôi một chút.|Wait for me a moment.|等我一下。|děng wǒ yíxià.|Warte kurz auf mich.`},
 {id:'adj',n:'Tính từ thường dùng',g:'好',w:`Tốt|good|好|hǎo|gut
@@ -625,7 +1052,27 @@ Xa|far|远|yuǎn|weit
 Bận|busy|忙|máng|beschäftigt
 Quan trọng|important|重要|zhòngyào|wichtig
 Sạch|clean|干净|gānjìng|sauber
-Bẩn|dirty|脏|zāng|schmutzig`,p:`Tiếng Trung không khó lắm.|Chinese isn't very difficult.|中文不太难。|Zhōngwén bú tài nán.|Chinesisch ist nicht so schwer.
+Bẩn|dirty|脏|zāng|schmutzig
+Nặng|heavy|重|zhòng|schwer
+Nhẹ|light (weight)|轻|qīng|leicht
+Đầy|full|满|mǎn|voll
+Trống rỗng|empty|空|kōng|leer
+Đúng|correct|对|duì|richtig
+Sai|wrong|错|cuò|falsch
+Giống nhau|same|一样|yíyàng|gleich
+Khác nhau|different|不同|bùtóng|anders
+Thoải mái|comfortable|舒服|shūfu|bequem
+Nguy hiểm|dangerous|危险|wēixiǎn|gefährlich
+An toàn|safe|安全|ānquán|sicher
+Yên tĩnh|quiet|安静|ānjìng|leise
+Ồn ào|noisy|吵|chǎo|laut
+Thú vị|interesting|有意思|yǒu yìsi|interessant
+Nổi tiếng|famous|有名|yǒumíng|berühmt
+Tiện lợi|convenient|方便|fāngbiàn|praktisch
+Mạnh|strong|强|qiáng|stark
+Yếu|weak|弱|ruò|schwach
+Đặc biệt|special|特别|tèbié|besonders
+Bình thường|normal|普通|pǔtōng|normal`,p:`Tiếng Trung không khó lắm.|Chinese isn't very difficult.|中文不太难。|Zhōngwén bú tài nán.|Chinesisch ist nicht so schwer.
 Cái này tốt hơn cái kia.|This one is better than that one.|这个比那个好。|zhège bǐ nàge hǎo.|Das hier ist besser als das da.
 Xa quá!|It's too far!|太远了！|tài yuǎn le!|Das ist zu weit!`},
 {id:'link',n:'Từ nối & trạng từ',g:'和',w:`Và|and|和|hé|und
@@ -643,7 +1090,24 @@ Luôn luôn|always|总是|zǒngshì|immer
 Thường|often|经常|jīngcháng|oft
 Đôi khi|sometimes|有时候|yǒu shíhou|manchmal
 Không bao giờ|never|从来不|cónglái bù|nie
-Có lẽ|maybe|也许|yěxǔ|vielleicht`,p:`Tôi muốn đi nhưng tôi bận.|I want to go but I'm busy.|我想去，但是我很忙。|wǒ xiǎng qù, dànshì wǒ hěn máng.|Ich will gehen, aber ich bin beschäftigt.
+Có lẽ|maybe|也许|yěxǔ|vielleicht
+Sau đó|then|然后|ránhòu|dann
+Trước khi|before|以前|yǐqián|bevor
+Sau khi|after|以后|yǐhòu|nachdem
+Tuy rằng|although|虽然|suīrán|obwohl
+Tuy nhiên|however|不过|búguò|jedoch
+Ngoài ra|besides|另外|lìngwài|außerdem
+Ví dụ|for example|比如|bǐrú|zum Beispiel
+Thật ra|actually|其实|qíshí|eigentlich
+Chỉ|only|只|zhǐ|nur
+Đều|all / both|都|dōu|beide
+Lại (lần nữa)|again|再|zài|wieder
+Ngay lập tức|immediately|马上|mǎshàng|sofort
+Cuối cùng thì|finally|终于|zhōngyú|endlich
+Một chút|a little|有点儿|yǒudiǎnr|ein bisschen
+Quá (mức)|too|太|tài|zu
+Gần như|almost|几乎|jīhū|fast
+Có khả năng|possibly|可能|kěnéng|möglicherweise`,p:`Tôi muốn đi nhưng tôi bận.|I want to go but I'm busy.|我想去，但是我很忙。|wǒ xiǎng qù, dànshì wǒ hěn máng.|Ich will gehen, aber ich bin beschäftigt.
 Nếu mưa thì tôi ở nhà.|If it rains, I'll stay at home.|如果下雨，我就在家。|rúguǒ xià yǔ, wǒ jiù zài jiā.|Wenn es regnet, bleibe ich zu Hause.
 Vì mệt nên tôi đi ngủ sớm.|Because I'm tired, I'm going to bed early.|因为很累，所以我早点睡。|yīnwèi hěn lèi, suǒyǐ wǒ zǎo diǎn shuì.|Weil ich müde bin, gehe ich früh schlafen.`}
 ];
@@ -652,43 +1116,7 @@ TOPICS.forEach(t=>{t.W=parse(t.w).map((x,i)=>({...x,k:t.id+':'+i,t:t.id}));t.P=p
 const ALL=TOPICS.flatMap(t=>t.W);
 
 /* ===== NGỮ PHÁP ===== */
-const GR={
-en:[
-['Thì hiện tại đơn','Diễn tả thói quen, sự thật. Ngôi thứ ba số ít thêm -s/-es.','I <b>work</b> every day. · She <b>works</b> in an office.'],
-['Hiện tại tiếp diễn','be + V-ing: việc đang xảy ra lúc nói hoặc kế hoạch gần.','I <b>am learning</b> German. · We <b>are meeting</b> tomorrow.'],
-['Quá khứ đơn','Động từ có quy tắc thêm -ed; bất quy tắc phải học thuộc (go → went, buy → bought).','I <b>sent</b> the PO yesterday. · They <b>delivered</b> it last week.'],
-['Hiện tại hoàn thành','have/has + V3: kết quả còn liên quan đến hiện tại, hoặc đi với already, yet, since, for.','The supplier <b>has confirmed</b> the date. · I <b>haven\'t received</b> it yet.'],
-['Tương lai','will + V cho quyết định tức thì/dự đoán; be going to + V cho dự định.','I <b>will</b> call you back. · I\'m <b>going to</b> order more.'],
-['Mạo từ a / an / the','a + phụ âm, an + nguyên âm (âm đọc), the cho vật đã xác định.','<b>an</b> email, <b>a</b> quotation, <b>the</b> invoice you sent'],
-['Giới từ thời gian','at + giờ, on + ngày/thứ, in + tháng/năm/buổi.','<b>at</b> 9 am · <b>on</b> Monday · <b>in</b> March · <b>in</b> the morning'],
-['Câu hỏi Wh-','Từ để hỏi + trợ động từ + chủ ngữ + động từ.','<b>When will</b> the goods arrive? · <b>Why did</b> you cancel?'],
-['So sánh','Tính từ ngắn + -er than; tính từ dài: more … than; nhất: the -est / the most.','cheaper <b>than</b> · <b>more</b> expensive <b>than</b> · <b>the cheapest</b>'],
-['Động từ khuyết thiếu','can, could, should, must + V nguyên mẫu (không thêm to, không chia).','Could you <b>send</b> the quote? · You <b>should</b> check the stock.']
-],
-zh:[
-['Thanh điệu','4 thanh + thanh nhẹ: mā (ngang) · má (sắc) · mǎ (hỏi, xuống rồi lên) · mà (nặng, xuống mạnh) · ma (nhẹ).','妈 mā mẹ · 麻 má gai · 马 mǎ ngựa · 骂 mà mắng'],
-['Trật tự câu','Chủ ngữ + thời gian + nơi chốn + động từ + tân ngữ. Thời gian và nơi chốn đứng TRƯỚC động từ.','我<b>明天</b><b>在公司</b>开会。 Ngày mai tôi họp ở công ty.'],
-['Câu với 是 shì','是 nối hai danh từ. Không dùng 是 trước tính từ; dùng 很 hěn.','我<b>是</b>学生。 · 我<b>很</b>忙。 (không nói 我是忙)'],
-['Câu hỏi với 吗 ma','Thêm 吗 vào cuối câu trần thuật để thành câu hỏi có/không.','你忙<b>吗</b>？ · 有替代品<b>吗</b>？'],
-['Lượng từ','Số + lượng từ + danh từ. 个 gè dùng chung; 本 sách; 张 vật phẳng; 杯 cốc; 只 con vật.','三<b>个</b>人 · 一<b>本</b>书 · 一<b>张</b>票 · 一<b>杯</b>茶'],
-['Trợ từ 的 de','Sở hữu hoặc nối định ngữ với danh từ (giống "của").','我<b>的</b>电脑 · 很贵<b>的</b>东西'],
-['Trợ từ 了 le','Đặt sau động từ: hành động đã hoàn thành. Cuối câu: tình huống đã thay đổi.','我买<b>了</b>票。 · 下雨<b>了</b>。'],
-['Phủ định 不 và 没','不 bù: hiện tại/tương lai, thói quen. 没 méi: quá khứ chưa xảy ra, và phủ định của 有.','我<b>不</b>去。 · 我<b>没</b>去。 · <b>没</b>有库存。'],
-['So sánh với 比','A + 比 + B + tính từ. Không thêm 很 vào tính từ.','这个<b>比</b>那个便宜。'],
-['Biến điệu 不 và 一','不 thành bú trước thanh 4; 一 thành yí trước thanh 4, yì trước các thanh khác.','不是 bú shì · 一个 yí ge · 一天 yì tiān']
-],
-de:[
-['Giống của danh từ','Ba giống: der (đực), die (cái), das (trung). Luôn học danh từ kèm mạo từ. Số nhiều luôn là die.','<span class="der">der</span> Tisch · <span class="die">die</span> Lampe · <span class="das">das</span> Buch'],
-['Mẹo đoán giống','-ung, -heit, -keit, -ion → die. -chen, -lein → das. Ngày, tháng, mùa → der.','<span class="die">die</span> Lieferung · <span class="das">das</span> Mädchen · <span class="der">der</span> Montag'],
-['Chia động từ hiện tại','Gốc + đuôi: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.','ich lern<b>e</b> · du lern<b>st</b> · er lern<b>t</b> · wir lern<b>en</b>'],
-['Động từ ở vị trí 2','Trong câu trần thuật, động từ chia luôn đứng vị trí thứ hai, kể cả khi câu mở đầu bằng trạng từ.','Heute <b>bestelle</b> ich. · Morgen <b>kommt</b> die Ware.'],
-['Câu hỏi','Câu hỏi có/không: động từ lên đầu. Câu hỏi W-: từ để hỏi + động từ.','<b>Hast</b> du Zeit? · Wann <b>kommt</b> die Lieferung?'],
-['Bốn cách (Kasus)','Nominativ (chủ ngữ), Akkusativ (tân ngữ trực tiếp), Dativ (gián tiếp), Genitiv (sở hữu). der → den ở Akkusativ.','Ich habe <b>den</b> Schlüssel. · Ich helfe <b>dem</b> Kunden.'],
-['Động từ tách','Tiền tố (an-, auf-, ab-, ein-) tách ra và đứng cuối câu.','anrufen → Ich <b>rufe</b> den Lieferanten <b>an</b>.'],
-['Động từ khuyết thiếu','können, müssen, wollen, sollen, dürfen, möchten: chia ở vị trí 2, động từ chính nguyên mẫu ở cuối.','Ich <b>muss</b> heute die Rechnung <b>bezahlen</b>.'],
-['Thì Perfekt (quá khứ nói)','haben/sein + Partizip II ở cuối. Chuyển động/thay đổi trạng thái dùng sein.','Ich <b>habe</b> bestellt. · Die Ware <b>ist</b> angekommen.'],
-['Phủ định nicht / kein','kein thay cho ein/không mạo từ trước danh từ; nicht cho các trường hợp còn lại.','Ich habe <b>keine</b> Zeit. · Das ist <b>nicht</b> teuer.']
-]};
+const GR={"en": [["A1", "Động từ to be", "am / is / are: I am, he/she/it is, we/you/they are. Phủ định thêm not; câu hỏi đảo be lên đầu.", "I <b>am</b> a buyer. · <b>Is</b> she busy? · They <b>aren’t</b> here."], ["A1", "Đại từ & tính từ sở hữu", "I–my–me, you–your–you, he–his–him, she–her–her, it–its–it, we–our–us, they–their–them.", "<b>She</b> sent <b>me</b> <b>her</b> quote."], ["A1", "Danh từ số nhiều", "Thêm -s/-es; phụ âm + y → -ies. Bất quy tắc: man–men, child–children, person–people.", "box<b>es</b> · compan<b>ies</b> · <b>people</b>"], ["A1", "Mạo từ a / an / the", "a + âm phụ âm, an + âm nguyên âm (theo cách đọc); the cho vật đã xác định hoặc duy nhất.", "<b>an</b> hour · <b>a</b> unit · <b>the</b> PO I sent"], ["A1", "This / that / these / those", "Gần: this (số ít), these (số nhiều). Xa: that, those.", "<b>These</b> items are new. · <b>That</b> supplier is late."], ["A1", "There is / there are", "Diễn tả sự tồn tại: there is + số ít, there are + số nhiều.", "<b>There are</b> three quotes. · <b>Is there</b> any stock?"], ["A1", "Thì hiện tại đơn", "Thói quen, sự thật, lịch trình. He/she/it + V-s/es. Phủ định và câu hỏi dùng do/does + V nguyên mẫu.", "She <b>works</b> here. · <b>Does</b> it <b>include</b> VAT?"], ["A1", "Trạng từ tần suất", "always, usually, often, sometimes, rarely, never: đứng trước động từ thường, sau to be.", "I <b>usually</b> check emails at 8. · He is <b>never</b> late."], ["A1", "Can / can’t", "Khả năng, xin phép. can + V nguyên mẫu, không chia theo ngôi.", "<b>Can</b> you deliver on Monday?"], ["A1", "Câu mệnh lệnh", "V nguyên mẫu; phủ định: Don’t + V. Thêm please cho lịch sự.", "<b>Please confirm</b> the date. · <b>Don’t</b> ship yet."], ["A1", "Giới từ thời gian", "at + giờ, on + ngày/thứ, in + tháng/năm/buổi.", "<b>at</b> 9 am · <b>on</b> Monday · <b>in</b> March · <b>in</b> the morning"], ["A1", "Giới từ nơi chốn", "in (bên trong), on (trên bề mặt), at (tại một điểm), under, next to, between, opposite.", "<b>in</b> the warehouse · <b>at</b> the port · <b>on</b> the shelf"], ["A2", "Hiện tại tiếp diễn", "am/is/are + V-ing: việc đang xảy ra, tạm thời, hoặc kế hoạch đã sắp xếp.", "We <b>are waiting</b> for the goods. · I<b>’m meeting</b> them tomorrow."], ["A2", "Quá khứ đơn", "V-ed hoặc cột 2 bất quy tắc (go–went, buy–bought). Phủ định/hỏi: did + V nguyên mẫu.", "They <b>shipped</b> it last week. · <b>Did</b> you <b>receive</b> it?"], ["A2", "Quá khứ tiếp diễn", "was/were + V-ing: đang xảy ra tại một thời điểm quá khứ, hoặc bị hành động khác cắt ngang.", "I <b>was calling</b> the supplier when you came in."], ["A2", "Tương lai: will / be going to", "will: quyết định tức thì, dự đoán, lời hứa. be going to: dự định có sẵn, dự đoán có căn cứ.", "I<b>’ll</b> check. · We<b>’re going to</b> reorder next month."], ["A2", "So sánh hơn & so sánh nhất", "Tính từ ngắn: -er than / the -est. Tính từ dài: more … than / the most. Bất quy tắc: good–better–best, bad–worse–worst.", "<b>cheaper than</b> · <b>the most reliable</b> · <b>better</b>"], ["A2", "Đếm được / không đếm được", "many, few + danh từ đếm được; much, little + không đếm được; some (khẳng định), any (phủ định, câu hỏi).", "<b>many</b> orders · <b>much</b> information · <b>any</b> stock?"], ["A2", "Should / must / have to", "should: lời khuyên. must: bắt buộc từ phía người nói. have to: bắt buộc do quy định. mustn’t: cấm; don’t have to: không cần.", "You <b>should</b> compare prices. · We <b>have to</b> get a licence."], ["A2", "Động từ + to V / V-ing", "want, need, plan, decide, hope + to V; enjoy, finish, avoid, suggest, mind + V-ing.", "We <b>decided to cancel</b>. · I <b>suggest asking</b> another vendor."], ["A2", "Trạng từ chỉ cách thức", "Tính từ + -ly. Bất quy tắc: good → well, fast → fast, hard → hard.", "They replied <b>quickly</b>. · It went <b>well</b>."], ["B1", "Hiện tại hoàn thành", "have/has + V3: trải nghiệm, kết quả liên quan hiện tại; đi với already, yet, just, ever, since, for.", "We <b>have</b> already <b>paid</b>. · It <b>hasn’t arrived yet</b>."], ["B1", "Hiện tại hoàn thành tiếp diễn", "have/has been + V-ing: hành động kéo dài đến hiện tại, nhấn mạnh quá trình.", "I<b>’ve been waiting</b> for two weeks."], ["B1", "Quá khứ hoàn thành", "had + V3: việc xảy ra trước một việc khác trong quá khứ.", "We <b>had</b> already <b>paid</b> when they cancelled."], ["B1", "Câu điều kiện loại 0 và 1", "Loại 0: If + hiện tại, hiện tại (sự thật). Loại 1: If + hiện tại, will + V (có thể xảy ra).", "If you <b>pay</b> today, we <b>will ship</b> tomorrow."], ["B1", "Câu điều kiện loại 2", "If + quá khứ đơn, would + V: giả định không có thật ở hiện tại. Dùng were cho mọi ngôi.", "If we <b>had</b> stock, we <b>would deliver</b>. · If I <b>were</b> you, …"], ["B1", "Câu bị động", "be + V3, chia be theo thì; thêm by + tác nhân khi cần.", "The PO <b>was cancelled</b>. · The goods <b>are being packed</b>."], ["B1", "Mệnh đề quan hệ", "who (người), which (vật), that (cả hai, mệnh đề xác định), whose (sở hữu), where, when.", "the supplier <b>who</b> quoted first · the item <b>which</b> was delayed"], ["B1", "Câu tường thuật", "Lùi thì: am → was, will → would, have done → had done. say (that) …, tell somebody (that) …", "She <b>said</b> the goods <b>would</b> arrive in May."], ["B1", "Used to / be used to", "used to + V: thói quen trong quá khứ. be/get used to + V-ing: quen với việc gì.", "I <b>used to</b> work in sales. · I<b>’m used to working</b> late."], ["B1", "Câu hỏi đuôi", "Mệnh đề khẳng định → đuôi phủ định và ngược lại, dùng trợ động từ của câu.", "It’s urgent, <b>isn’t it</b>? · You didn’t send it, <b>did you</b>?"], ["B2", "Điều kiện loại 3 và hỗn hợp", "Loại 3: If + had V3, would have V3 (quá khứ không thật). Hỗn hợp: If + had V3, would + V (kết quả ở hiện tại).", "If we <b>had ordered</b> earlier, it <b>would have arrived</b>."], ["B2", "Wish / if only", "wish + quá khứ (ước ở hiện tại); + had V3 (tiếc nuối quá khứ); + would (mong người khác thay đổi).", "I <b>wish</b> we <b>had</b> more suppliers. · I wish they <b>would reply</b>."], ["B2", "Động từ khuyết thiếu suy đoán", "must (chắc chắn), might/may/could (có thể), can’t (chắc chắn không). Với quá khứ: + have V3.", "It <b>must have been</b> lost. · They <b>might be</b> closed."], ["B2", "Tương lai tiếp diễn & hoàn thành", "will be V-ing: đang xảy ra tại một thời điểm tương lai. will have V3: hoàn tất trước thời điểm đó.", "By Friday we <b>will have received</b> all the quotes."], ["B2", "Bị động nâng cao", "Bị động với động từ khuyết thiếu, V-ing, to V; it is said that…; have something done.", "It <b>needs to be checked</b>. · We <b>had</b> the goods <b>inspected</b>."], ["B2", "Mệnh đề quan hệ không xác định & rút gọn", "Có dấu phẩy, không dùng that. Rút gọn: V-ing (chủ động), V3 (bị động).", "Our main vendor, <b>which</b> is in Germany, … · items <b>ordered</b> last month"], ["B2", "Từ nối đối lập & nguyên nhân", "although / even though + mệnh đề; despite / in spite of + danh từ hoặc V-ing; due to / because of + danh từ.", "<b>Despite</b> the delay, … · <b>due to</b> licensing issues"], ["B2", "Động từ đổi nghĩa với to V / V-ing", "stop, remember, forget, try, regret mang nghĩa khác nhau khi đi với to V hoặc V-ing.", "Remember <b>to send</b> it (chưa làm). · I remember <b>sending</b> it (đã làm)."], ["B2", "Thể sai khiến", "have somebody do, get somebody to do, make somebody do (bắt buộc), let somebody do (cho phép).", "I <b>got</b> them <b>to reduce</b> the price."], ["C1", "Đảo ngữ", "Khi trạng từ phủ định/hạn chế đứng đầu câu: Never, Rarely, Not only, Hardly … when, No sooner … than, Only after. Đảo điều kiện: Should, Had, Were.", "<b>Not only did</b> they deliver late, … · <b>Should</b> you need help, …"], ["C1", "Câu chẻ", "It is/was … that/who …; What … is … để nhấn mạnh một thành phần.", "<b>It was</b> the licence <b>that</b> caused the delay. · <b>What we need is</b> a backup supplier."], ["C1", "Thức giả định", "suggest, recommend, insist, it is essential that + chủ ngữ + V nguyên mẫu (không chia).", "We recommend that he <b>be</b> informed. · It is vital that it <b>arrive</b> on time."], ["C1", "Danh từ hóa", "Đổi động từ/tính từ thành danh từ để văn trang trọng, gọn hơn.", "they delayed shipment → <b>the delay</b> in shipment · <b>Confirmation</b> is pending."], ["C1", "Phân từ mở đầu câu", "Rút gọn mệnh đề trạng ngữ cùng chủ ngữ: V-ing, Having V3, V3.", "<b>Having reviewed</b> the quotes, we chose B. · <b>Delivered</b> late, the parts were rejected."], ["C1", "Lối nói rào đón", "Làm nhẹ khẳng định: it seems/appears that, tend to, be likely to, to some extent, would suggest.", "It <b>would appear that</b> prices have increased."]], "zh": [["HSK 1", "Thanh điệu", "4 thanh và thanh nhẹ: ā ngang cao · á đi lên · ǎ xuống rồi lên · à đi xuống mạnh · a nhẹ, ngắn.", "妈 mā mẹ · 麻 má gai · 马 mǎ ngựa · 骂 mà mắng · 吗 ma"], ["HSK 1", "Biến điệu thanh 3", "Hai âm tiết thanh 3 liền nhau: âm đầu đọc thành thanh 2.", "你好 nǐ hǎo → ní hǎo · 很好 hěn hǎo → hén hǎo"], ["HSK 1", "Biến điệu 不 và 一", "不 thành bú trước thanh 4; 一 thành yí trước thanh 4, yì trước các thanh khác.", "不是 bú shì · 一个 yí ge · 一天 yì tiān"], ["HSK 1", "Trật tự câu", "Chủ ngữ + thời gian + nơi chốn + động từ + tân ngữ. Thời gian và nơi chốn đứng TRƯỚC động từ.", "我<b>明天</b><b>在公司</b>开会。 Ngày mai tôi họp ở công ty."], ["HSK 1", "Câu với 是", "是 nối hai danh từ. Không dùng 是 trước tính từ.", "我<b>是</b>学生。 · 他不<b>是</b>经理。"], ["HSK 1", "Câu vị ngữ tính từ", "Tính từ làm vị ngữ trực tiếp, thường có 很 đứng trước.", "她<b>很</b>忙。 · 这个<b>很</b>贵。 (không nói 她是忙)"], ["HSK 1", "Câu hỏi với 吗", "Thêm 吗 vào cuối câu trần thuật để thành câu hỏi có/không.", "你忙<b>吗</b>？ · 有替代品<b>吗</b>？"], ["HSK 1", "Câu hỏi với từ để hỏi", "Từ để hỏi đứng đúng vị trí của thành phần được hỏi, không đảo trật tự.", "你叫<b>什么</b>名字？ · 你<b>什么时候</b>来？ · 多少钱？"], ["HSK 1", "Lượng từ", "Số/这/那 + lượng từ + danh từ. 个 dùng chung; 本 sách; 张 vật phẳng; 杯 cốc; 只 con vật; 件 quần áo, việc.", "三<b>个</b>人 · 一<b>本</b>书 · 一<b>张</b>票 · 这<b>件</b>衣服"], ["HSK 1", "Trợ từ 的", "Sở hữu hoặc nối định ngữ với danh từ (giống “của”). Quan hệ thân thiết có thể bỏ 的.", "我<b>的</b>电脑 · 很贵<b>的</b>东西 · 我妈妈"], ["HSK 1", "有 và 没有", "有: có, sở hữu, tồn tại. Phủ định duy nhất là 没有, không nói 不有.", "我<b>有</b>报价。 · <b>没有</b>库存。"], ["HSK 1", "在 chỉ vị trí", "在 + nơi chốn: ở. Làm động từ chính, hoặc giới từ đứng trước động từ.", "他<b>在</b>办公室。 · 我<b>在</b>公司工作。"], ["HSK 1", "Động từ năng nguyện 想 / 会 / 能", "想: muốn. 会: biết (do học). 能: có thể (khả năng, điều kiện).", "我<b>想</b>买。 · 我<b>会</b>说中文。 · 明天<b>能</b>到吗？"], ["HSK 1", "Phủ định 不 và 没", "不: hiện tại, tương lai, thói quen, ý muốn. 没: việc chưa xảy ra, phủ định của 有.", "我<b>不</b>去。 · 我<b>没</b>去。 · <b>没</b>有库存。"], ["HSK 2", "Trợ từ 了", "Sau động từ: hành động đã hoàn thành. Cuối câu: tình huống đã thay đổi.", "我买<b>了</b>票。 · 下雨<b>了</b>。 · 价格贵<b>了</b>。"], ["HSK 2", "Trợ từ 过", "V + 过: đã từng trải qua.", "我去<b>过</b>北京。 · 你吃<b>过</b>饺子吗？"], ["HSK 2", "正在 … 呢", "Đang làm gì.", "我<b>正在</b>开会<b>呢</b>。"], ["HSK 2", "快要 … 了", "Sắp xảy ra.", "货<b>快要</b>到<b>了</b>。"], ["HSK 2", "So sánh với 比", "A 比 B + tính từ (+ 一点儿 / 多了 / số lượng). Không thêm 很. Phủ định: A 没有 B + tính từ.", "这个<b>比</b>那个便宜<b>一点儿</b>。 · 这个<b>没有</b>那个好。"], ["HSK 2", "Bổ ngữ trạng thái 得", "V + 得 + tính từ: đánh giá hành động. Có tân ngữ thì lặp động từ.", "他说<b>得</b>很快。 · 她说中文说<b>得</b>很好。"], ["HSK 2", "Câu hỏi chính phản", "V不V hoặc Adj不Adj thay cho 吗; với 有 dùng 有没有.", "你<b>忙不忙</b>？ · <b>有没有</b>样品？"], ["HSK 2", "因为 … 所以 …", "Vì … nên …", "<b>因为</b>缺货，<b>所以</b>延迟了。"], ["HSK 2", "虽然 … 但是 …", "Tuy … nhưng …", "<b>虽然</b>贵，<b>但是</b>质量好。"], ["HSK 2", "Trợ từ 吧", "Đề nghị, hoặc phỏng đoán chờ xác nhận.", "我们走<b>吧</b>。 · 你是新来的<b>吧</b>？"], ["HSK 3", "Bổ ngữ kết quả", "V + 完 / 好 / 到 / 懂 / 错 / 清楚: kết quả của hành động.", "我看<b>完</b>了。 · 找<b>到</b>了。 · 听<b>懂</b>了吗？"], ["HSK 3", "Bổ ngữ xu hướng", "V + 来/去 (về phía / ra xa người nói); V + 上/下/进/出/回/过/起 + 来/去.", "拿<b>过来</b> · 寄<b>回去</b> · 站<b>起来</b>"], ["HSK 3", "Bổ ngữ khả năng", "V + 得/不 + bổ ngữ: có thể / không thể đạt kết quả.", "听<b>得懂</b> · 买<b>不到</b> · 今天做<b>不完</b>"], ["HSK 3", "Câu chữ 把", "Chủ ngữ + 把 + tân ngữ + động từ + thành phần khác: nhấn mạnh việc xử lý tân ngữ.", "请<b>把</b>报价单发给我。"], ["HSK 3", "Câu bị động 被", "Tân ngữ + 被 + (tác nhân) + động từ + thành phần khác. Thường mang nghĩa không mong muốn.", "订单<b>被</b>取消了。"], ["HSK 3", "Cấu trúc 是 … 的", "Nhấn mạnh thời gian, nơi chốn, cách thức của việc đã xảy ra.", "我<b>是</b>昨天到<b>的</b>。 · 货<b>是</b>海运来<b>的</b>。"], ["HSK 3", "Bổ ngữ thời lượng", "V + (了) + khoảng thời gian. Có tân ngữ: lặp động từ.", "等了<b>两个星期</b>。 · 学中文学了<b>一年</b>。"], ["HSK 3", "越来越 / 越 … 越 …", "Ngày càng …; càng … càng …", "价格<b>越来越</b>高。 · <b>越</b>快<b>越</b>好。"], ["HSK 3", "除了 … 以外", "Ngoài … ra (đi với 都: bao gồm tất cả; với 还/也: thêm vào).", "<b>除了</b>价格<b>以外</b>，交货期也很重要。"], ["HSK 3", "一 … 就 …", "Hễ … là; vừa … thì …", "货<b>一</b>到，我<b>就</b>通知你。"], ["HSK 3", "Câu kiêm ngữ", "让 / 叫 / 请 + người + động từ: bảo, mời ai làm gì.", "经理<b>让</b>我联系供应商。"], ["HSK 4", "只要 … 就 … / 只有 … 才 …", "Chỉ cần … là; chỉ có … mới.", "<b>只要</b>付款，<b>就</b>发货。 · <b>只有</b>拿到许可证<b>才</b>能进口。"], ["HSK 4", "不但 … 而且 …", "Không những … mà còn …", "<b>不但</b>便宜，<b>而且</b>交货快。"], ["HSK 4", "即使 … 也 …", "Cho dù … cũng …", "<b>即使</b>加价，<b>也</b>要按时到。"], ["HSK 4", "无论 … 都 …", "Bất kể … đều …", "<b>无论</b>多忙，他<b>都</b>回邮件。"], ["HSK 4", "既然 … 就 …", "Đã … thì …", "<b>既然</b>停产了，<b>就</b>找替代品吧。"], ["HSK 4", "连 … 都/也 …", "Ngay cả … cũng …", "他<b>连</b>样品<b>都</b>没寄。"], ["HSK 4", "Phó từ 就 và 才", "就: sớm, nhanh, dễ hơn dự kiến. 才: muộn, chậm, khó hơn dự kiến.", "八点<b>就</b>到了。 · 十点<b>才</b>到。"], ["HSK 4", "Trợ từ 着", "V + 着: trạng thái kéo dài. V1 着 V2: cách thức đi kèm.", "门开<b>着</b>。 · 他笑<b>着</b>说。"], ["HSK 4", "Câu tồn hiện", "Nơi chốn + động từ + 着/了 + danh từ: ở đâu có, xuất hiện cái gì.", "桌子上放<b>着</b>一份合同。"], ["HSK 5-6", "Văn phong thư tín thương mại", "Từ trang trọng: 贵公司 (quý công ty), 烦请 (phiền), 敬请 (kính mời), 予以, 届时 (khi đó), 如有疑问.", "<b>烦请</b>确认交货日期。 · <b>如有疑问</b>，<b>敬请</b>联系。"], ["HSK 5-6", "以 … 为 …", "Lấy … làm …", "<b>以</b>质量<b>为</b>主。 · <b>以</b>合同<b>为</b>准。"], ["HSK 5-6", "Phó từ ngữ khí", "竟然 / 居然: bất ngờ. 难道 … 吗: câu hỏi tu từ. 毕竟: rốt cuộc thì.", "他<b>竟然</b>忘了。 · <b>难道</b>你不知道<b>吗</b>？"], ["HSK 5-6", "Thành ngữ 4 chữ", "Ngắn gọn, giàu hình ảnh, rất hay gặp trong văn viết.", "<b>一举两得</b> một công đôi việc · <b>千方百计</b> trăm phương nghìn kế"], ["HSK 5-6", "与其 … 不如 … / 宁可 … 也不 …", "Thà … còn hơn; thà … chứ không …", "<b>与其</b>等，<b>不如</b>换供应商。"], ["HSK 5-6", "由于 … 因此 … / 鉴于 …", "Liên từ văn viết: do …, vì thế …; xét thấy …", "<b>由于</b>原料短缺，<b>因此</b>交货期延长。"]], "de": [["A1", "Giống của danh từ", "Ba giống: der (đực), die (cái), das (trung). Luôn học danh từ kèm mạo từ. Số nhiều luôn là die.", "<span class=\"der\">der</span> Tisch · <span class=\"die\">die</span> Lampe · <span class=\"das\">das</span> Buch"], ["A1", "Mẹo đoán giống", "-ung, -heit, -keit, -ion, -schaft → die. -chen, -lein, -ment → das. Ngày, tháng, mùa → der.", "<span class=\"die\">die</span> Lieferung · <span class=\"das\">das</span> Mädchen · <span class=\"der\">der</span> Montag"], ["A1", "Đại từ nhân xưng; du và Sie", "ich, du, er/sie/es, wir, ihr, sie. Sie (viết hoa) là ngôi lịch sự, chia như số nhiều.", "<b>Sie</b> sind Herr Weber? · <b>Du</b> bist neu hier."], ["A1", "sein và haben", "Hai động từ bất quy tắc quan trọng nhất.", "ich <b>bin</b>, du <b>bist</b>, er <b>ist</b> · ich <b>habe</b>, du <b>hast</b>, er <b>hat</b>"], ["A1", "Chia động từ hiện tại", "Gốc + đuôi: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.", "ich lern<b>e</b> · du lern<b>st</b> · er lern<b>t</b> · wir lern<b>en</b>"], ["A1", "Động từ đổi nguyên âm", "Ở du và er/sie/es: e → i/ie, a → ä.", "sprechen → du <b>sprichst</b> · fahren → er <b>fährt</b> · sehen → er <b>sieht</b>"], ["A1", "Động từ ở vị trí 2", "Trong câu trần thuật, động từ chia luôn ở vị trí thứ hai, kể cả khi câu mở đầu bằng trạng từ.", "Heute <b>bestelle</b> ich. · Morgen <b>kommt</b> die Ware."], ["A1", "Câu hỏi", "Câu hỏi có/không: động từ lên đầu. Câu hỏi W-: từ để hỏi + động từ.", "<b>Hast</b> du Zeit? · Wann <b>kommt</b> die Lieferung?"], ["A1", "Phủ định nicht / kein", "kein thay cho ein hoặc danh từ không mạo từ; nicht cho các trường hợp còn lại.", "Ich habe <b>keine</b> Zeit. · Das ist <b>nicht</b> teuer."], ["A1", "Akkusativ (cách 4)", "Tân ngữ trực tiếp: chỉ giống đực thay đổi, der → den, ein → einen.", "Ich brauche <b>einen</b> Stift. · Ich kaufe <b>den</b> Tisch."], ["A1", "Động từ tách", "Tiền tố an-, auf-, ab-, ein-, mit-, zu- tách ra và đứng cuối câu.", "anrufen → Ich <b>rufe</b> den Lieferanten <b>an</b>."], ["A1", "Động từ khuyết thiếu", "können, müssen, wollen, sollen, dürfen, möchten ở vị trí 2; động từ chính nguyên mẫu ở cuối.", "Ich <b>muss</b> heute die Rechnung <b>bezahlen</b>."], ["A1", "Mạo từ sở hữu", "mein, dein, sein, ihr, unser, euer, Ihr; thêm đuôi như ein/kein.", "<b>meine</b> Bestellung · <b>unser</b> Lieferant"], ["A1", "Giới từ thời gian", "um + giờ, am + ngày/thứ, im + tháng/mùa, von … bis …", "<b>um</b> 9 Uhr · <b>am</b> Montag · <b>im</b> Mai"], ["A2", "Thì Perfekt", "haben/sein + Partizip II ở cuối câu. Động từ chuyển động hoặc đổi trạng thái dùng sein.", "Ich <b>habe</b> bestellt. · Die Ware <b>ist</b> angekommen."], ["A2", "Partizip II", "ge-…-t (có quy tắc), ge-…-en (bất quy tắc); động từ tách: an-ge-rufen; đuôi -ieren và tiền tố be-, ver-, er- không có ge-.", "gemacht · gefahren · angerufen · bestellt · telefoniert"], ["A2", "Dativ (cách 3)", "Tân ngữ gián tiếp: dem (der/das), der (die), den + -n (số nhiều).", "Ich gebe <b>dem</b> Kunden die Rechnung. · Ich helfe <b>der</b> Kollegin."], ["A2", "Giới từ đi với Dativ", "aus, bei, mit, nach, seit, von, zu, gegenüber.", "<b>mit dem</b> Bus · <b>seit einer</b> Woche · <b>zum</b> Arzt"], ["A2", "Giới từ đi với Akkusativ", "durch, für, gegen, ohne, um, bis.", "<b>für den</b> Chef · <b>ohne einen</b> Vertrag"], ["A2", "Giới từ hai cách", "in, an, auf, über, unter, vor, hinter, neben, zwischen: Wo? (vị trí) → Dativ; Wohin? (hướng) → Akkusativ.", "Die Ware ist <b>im</b> Lager. · Bring sie <b>ins</b> Lager."], ["A2", "Präteritum của sein, haben, Modal", "Trong văn nói vẫn dùng Präteritum cho sein, haben và động từ khuyết thiếu.", "ich <b>war</b> · ich <b>hatte</b> · ich <b>musste</b> · ich <b>konnte</b>"], ["A2", "Mệnh đề phụ weil, dass, wenn, ob", "Động từ chia xuống cuối mệnh đề phụ.", "…, <b>weil</b> die Ware nicht vorrätig <b>ist</b>. · Ich weiß nicht, <b>ob</b> er <b>kommt</b>."], ["A2", "So sánh", "-er + als; am -sten. Bất quy tắc: gut–besser–am besten, viel–mehr–am meisten, gern–lieber–am liebsten.", "billig<b>er als</b> · <b>am</b> günstig<b>sten</b> · <b>besser</b>"], ["A2", "Động từ phản thân", "sich + động từ; sich đổi theo ngôi: mich, dich, sich, uns, euch, sich.", "Ich <b>freue mich</b>. · Wir <b>melden uns</b> morgen."], ["A2", "Câu mệnh lệnh", "du: bỏ -st (Komm!), ihr: -t (Kommt!), Sie: V-en + Sie.", "<b>Schicken Sie</b> bitte das Angebot. · <b>Ruf</b> mich an!"], ["A2", "Đuôi tính từ cơ bản", "Sau der/die/das: -e hoặc -en. Sau ein: tính từ mang dấu hiệu giống (-er, -e, -es).", "der neu<b>e</b> Lieferant · ein neu<b>er</b> Lieferant · mit dem neu<b>en</b> Lieferanten"], ["B1", "Bảng đuôi tính từ đầy đủ", "Ba kiểu: sau mạo từ xác định (yếu), sau ein/kein/mein (hỗn hợp), không mạo từ (mạnh).", "gut<b>er</b> Kaffee · mit gut<b>em</b> Kaffee · ein<b>es</b> gut<b>en</b> Kaffees"], ["B1", "Präteritum (văn viết)", "Dùng trong văn kể, báo cáo. Có quy tắc: -te; bất quy tắc: đổi gốc.", "er bestell<b>te</b> · sie <b>kam</b> · wir <b>gingen</b>"], ["B1", "Plusquamperfekt", "hatte/war + Partizip II: việc xảy ra trước một việc khác trong quá khứ.", "Wir <b>hatten</b> schon <b>bezahlt</b>, als die Absage kam."], ["B1", "Futur I", "werden + nguyên mẫu ở cuối: tương lai, dự đoán.", "Die Lieferung <b>wird</b> nächste Woche <b>kommen</b>."], ["B1", "Konjunktiv II lịch sự", "würde + V, hätte, wäre, könnte: đề nghị lịch sự và giả định.", "<b>Könnten</b> Sie den Termin bestätigen? · Ich <b>hätte</b> gern ein Angebot."], ["B1", "Câu điều kiện không thật", "Wenn + Konjunktiv II, Konjunktiv II.", "<b>Wenn</b> wir Lagerbestand <b>hätten</b>, <b>würden</b> wir sofort liefern."], ["B1", "Câu bị động", "werden + Partizip II. Quá khứ: wurde; Perfekt: ist … worden.", "Die Bestellung <b>wird</b> heute <b>versendet</b>. · Sie <b>wurde storniert</b>."], ["B1", "Mệnh đề quan hệ", "Đại từ quan hệ theo giống, số của danh từ; cách theo chức năng trong mệnh đề; động từ cuối.", "der Lieferant, <b>der</b> pünktlich liefert · die Ware, <b>die</b> wir bestellt haben"], ["B1", "Genitiv (cách 2)", "des/der, danh từ giống đực/trung thêm -s/-es; sau wegen, trotz, während.", "die Adresse <b>des</b> Lieferanten · <b>wegen des</b> Streiks"], ["B1", "Liên từ nối câu", "deshalb, trotzdem, außerdem ở vị trí 1 → động từ vị trí 2. obwohl, damit, bevor, nachdem → động từ cuối.", "<b>Deshalb</b> verschiebt sich der Termin. · <b>obwohl</b> es teuer <b>ist</b>"], ["B1", "zu + Infinitiv", "Sau versuchen, vergessen, anfangen, es ist wichtig …; um … zu (để), ohne … zu (mà không).", "Ich versuche, ihn <b>zu erreichen</b>. · <b>um</b> Kosten <b>zu sparen</b>"], ["B1", "Động từ đi với giới từ", "warten auf, sich kümmern um, sich freuen auf/über, denken an. Hỏi bằng wo(r) + giới từ.", "Ich <b>warte auf</b> die Antwort. · <b>Worauf</b> wartest du?"], ["B2", "Bị động trạng thái & với Modal", "sein + Partizip II (trạng thái). Modal + Partizip II + werden.", "Die Ware <b>ist verpackt</b>. · Das <b>muss geprüft werden</b>."], ["B2", "Konjunktiv II quá khứ", "hätte/wäre + Partizip II: điều đã không xảy ra.", "Wenn wir früher bestellt <b>hätten</b>, <b>wäre</b> es pünktlich <b>gekommen</b>."], ["B2", "Konjunktiv I (lời gián tiếp)", "Dùng trong tin tức, báo cáo để thuật lại lời người khác.", "Der Lieferant sagt, die Ware <b>sei</b> unterwegs."], ["B2", "Liên từ kép", "sowohl … als auch, weder … noch, entweder … oder, nicht nur … sondern auch, je … desto.", "<b>Je</b> größer die Menge, <b>desto</b> niedriger der Preis."], ["B2", "Phân từ làm tính từ", "Partizip I (-end, chủ động) và Partizip II (bị động) đứng trước danh từ.", "die <b>steigenden</b> Preise · die <b>gelieferte</b> Ware"], ["B2", "N-Deklination", "Một số danh từ giống đực thêm -n/-en ở mọi cách trừ Nominativ: Kunde, Kollege, Herr, Name.", "Ich rufe den Kunde<b>n</b> an. · mit Herr<b>n</b> Weber"], ["B2", "Giới từ Genitiv trang trọng", "aufgrund, infolge, innerhalb, außerhalb, bezüglich, anstatt.", "<b>innerhalb</b> einer Woche · <b>bezüglich</b> Ihrer Anfrage"], ["C1", "Lối danh từ hóa", "Văn bản hành chính, thương mại chuộng danh từ thay cho động từ.", "<b>nach Erhalt</b> der Ware · <b>bei Nichtlieferung</b> · <b>zur Bestätigung</b>"], ["C1", "Cụm phân từ mở rộng", "Thông tin dài đứng giữa mạo từ và danh từ.", "die <b>von uns im März bestellte</b> Ware"], ["C1", "Cách thay thế bị động", "sich lassen + Infinitiv; sein + zu + Infinitiv; tính từ -bar, -lich.", "Das <b>lässt sich</b> ändern. · Die Rechnung <b>ist</b> sofort <b>zu bezahlen</b>. · liefer<b>bar</b>"], ["C1", "Động từ chức năng", "Danh từ + động từ nghĩa nhẹ, rất phổ biến trong văn bản trang trọng.", "<b>in Auftrag geben</b> · <b>zur Verfügung stellen</b> · <b>in Kraft treten</b>"], ["C1", "Tiểu từ ngữ khí", "doch, mal, ja, eben, halt, wohl: tạo sắc thái trong văn nói.", "Schick <b>doch mal</b> das Angebot. · Das ist <b>ja</b> teuer!"]]};
 
 /* ===== TRẠNG THÁI ===== */
 const KEY='hoc3tieng.v1';
@@ -853,9 +1281,15 @@ function renderReview(){
 }
 
 function renderGrammar(){
-  const L=S.lang;
-  put(`<h2>Ngữ pháp cốt lõi ${NAME[L]}</h2><p style="color:var(--mut);margin-top:-6px">Đổi ngôn ngữ ở góc trên để xem phần ngữ pháp tương ứng.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${GR[L].map(([h,p,e])=>`<div class="gr"><h3>${h}</h3><p>${p}</p><div class="ex ${L==='zh'?'zh':''}">${e}</div></div>`).join('')}</div>`);
+  const L=S.lang,all=GR[L],lv=[...new Set(all.map(g=>g[0]))],cur=lv.includes(S.gl)?S.gl:'',q=view.gq||'';
+  const n=norm(q),items=all.filter(g=>(!cur||g[0]===cur)&&(!n||norm(g.join(' ').replace(/<[^>]+>/g,'')).includes(n)));
+  const done=S.gd||{};
+  put(`<h2>Ngữ pháp ${NAME[L]} từ cơ bản đến nâng cao</h2>
+  <p style="color:var(--mut);margin-top:-6px">${all.length} điểm ngữ pháp, ${lv.join(' → ')}. Đổi ngôn ngữ ở góc trên để xem phần tương ứng. Đánh dấu điểm đã nắm để theo dõi tiến độ.</p>
+  <div class="row" style="margin:12px 0">${['',...lv].map(l=>{const c=all.filter(g=>!l||g[0]===l),d=c.filter(g=>done[L+':'+g[1]]).length;return`<button class="btn" data-gl="${l}" aria-pressed="${cur===l}">${l||'Tất cả'} <span style="color:var(--mut);font-weight:400">${d}/${c.length}</span></button>`}).join('')}</div>
+  <input type="search" id="gq" placeholder="Tìm điểm ngữ pháp, ví dụ: bị động, 把, Dativ" value="${esc(q)}" aria-label="Tìm ngữ pháp" style="margin-bottom:16px">
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))">${items.map(([l,h,p,e])=>{const k=L+':'+h;return`<div class="gr"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="pill">${l}</span><label class="row" style="gap:6px;font-size:14px;color:var(--mut);cursor:pointer"><input type="checkbox" data-gd="${esc(k)}" ${done[k]?'checked':''} style="width:20px;height:20px"> Đã nắm</label></div><h3>${h}</h3><p>${p}</p><div class="ex ${L==='zh'?'zh':''}">${e}</div></div>`}).join('')||'<p class="empty">Không tìm thấy.</p>'}</div>`);
+  if(view.gfocus){const i=document.getElementById('gq');i.focus();i.setSelectionRange(q.length,q.length);view.gfocus=0}
 }
 
 function renderSearch(q=''){
@@ -874,6 +1308,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-say],#card');if(!b)return;
   if(b.dataset.say!==undefined){e.stopPropagation();say(b.dataset.say,b.dataset.sl);return}
   if(b.dataset.lang)return setLang(b.dataset.lang);
+  if(b.dataset.gl!==undefined){S.gl=b.dataset.gl;save();return renderGrammar()}
   if(b.dataset.tab)return setTab(b.dataset.tab);
   if(b.dataset.topic){openTopic(b.dataset.topic);window.scrollTo(0,0);return}
   if(b.dataset.mode)return startMode(b.dataset.mode,view.topic==='@review'?sess.pool:undefined);
@@ -891,7 +1326,8 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='tf')return;e.preventDefault();const w=sess.q[sess.i],v=document.getElementById('ti').value;if(!v.trim())return;const ok=okType(v,w);sess.done=ok?'ok':'no';if(ok){sess.score++;mark(w.k,'k')}else mark(w.k,'l');tick();say(tgt(w));renderTopic()});
-document.addEventListener('input',e=>{if(e.target.id==='q')doSearch(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='q')doSearch(e.target.value);if(e.target.id==='gq'){view.gq=e.target.value;view.gfocus=1;renderGrammar()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.gd;if(!k)return;S.gd=S.gd||{};if(e.target.checked)S.gd[k]=1;else delete S.gd[k];save();renderGrammar()});
 document.addEventListener('keydown',e=>{
   if(!view.topic||!sess)return;if(e.target.matches('input'))return;
   if(view.mode==='cards'){if(e.key===' '||e.key==='Enter'){e.preventDefault();sess.flip=!sess.flip;renderTopic()}else if(e.key==='ArrowRight')document.getElementById('c-ok')?.click();else if(e.key==='ArrowLeft')document.getElementById('c-no')?.click()}
@@ -899,6 +1335,10 @@ document.addEventListener('keydown',e=>{
 });
 
 setLang(S.lang);
+let dp=null;const ib=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
+ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;ib.hidden=true});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
